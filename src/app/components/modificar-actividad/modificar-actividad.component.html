@@ -1,0 +1,1917 @@
+<app-header></app-header>
+
+<!--Contenedor Contenido Pagina-->
+<div class="mb-5 contenedor py-3">
+
+    <!--Titulo pagina-->
+    <div class="container m-auto pb-2 bg-warning rounded-top">
+        <h1 style="cursor:context-menu" class="mt-5 pt-4 text-center m ">Modificar Actividad</h1>
+    </div>
+
+    <!--Contenedor Formulario-->
+    <div class="container container pt-1 bg-secondary rounded-bottom">
+
+        <!--Tabs-->
+        <div class="row">
+            <div class="col">
+                <div class="mt-3">
+                    <div class="card-header tab-card-header">
+                        <!--Opcion Tab-->
+                        <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <a class="col nav-item nav-link text-center active font-weight-bold text-dark"
+                                    id="nav-Pregunta1-tab" data-toggle="tab" href="#nav-Pregunta1" role="tab"
+                                    aria-controls="nav-Pregunta1" aria-selected="true">Realizar Modificaciones a una
+                                    Actividad</a>
+                                <a class="col nav-item nav-link text-center font-weight-bold text-dark"
+                                    id="nav-Pregunta2-tab" data-toggle="tab" href="#nav-Pregunta2" role="tab"
+                                    aria-controls="nav-Pregunta2" aria-selected="false">Activar Secciones de una
+                                    Actividad</a>
+                            </div>
+                        </nav>
+
+                        <!--Tabs Resultados-->
+                        <div class="tab-content" id="nav-tabContent">
+                            <br>
+
+                            <!--Tab 1-->
+                            <div class="tab-pane fade show active" id="nav-Pregunta1" role="tabpanel"
+                                aria-labelledby="nav-Pregunta1-tab">
+                                <!--Buscar Actividad-->
+                                <div>
+                                    <div class="contenedor py-3">
+                                        <form #frmBuscarActividad="ngForm"
+                                            (ngSubmit)="saveDataActividad(frmBuscarActvidad)">
+                                            <div class="form-group">
+                                                <!--Barra busqueda-->
+                                                <br>
+                                                <label for="inputNombreActividad" class="text-white">Busqueda de
+                                                    Actividad</label>
+                                                <div class="form-inline">
+                                                    <input type="text" class="form-control col-md-8"
+                                                        id="inputTextoBusquedaActividad"
+                                                        placeholder="Busqueda por nombre de la Actividad"
+                                                        [(ngModel)]="nombreActividadSelected"
+                                                        name="inputBusquedaActividad">
+                                                </div>
+                                            </div>
+                                            <label for="inputState" class="text-white">Filtros:</label>
+                                            <div class="form-row pb-3">
+                                                <!--Filtros-->
+                                                <div class="form-group col">
+                                                    <label for="inputMateriaA" class="text-white">Materia</label>
+                                                    <select [(ngModel)]="materiaSelectedA" id="inputMateriaA"
+                                                        name="materiaA" class="form-control" ngModel required>
+                                                        <option selected></option>
+                                                        <option *ngFor="let mater of materia"
+                                                            [value]="mater.id_materia">{{mater.nombre_materia}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col">
+                                                    <label for="inputGradoA" class="text-white">Grado</label>
+                                                    <select [(ngModel)]="gradoSelectedA" id="inputGradoA" name="gradoA"
+                                                        class="form-control" ngModel required>
+                                                        <option selected></option>
+                                                        <option *ngFor="let grad of grado" [value]="grad.id_grado">
+                                                            {{grad.nombre_grado}}</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col">
+                                                    <label for="inputDocenteA" class="text-white">Profesor</label>
+                                                    <select [(ngModel)]="docenteSelectedA" id="inputDocenteA"
+                                                        name="DocenteA" class="form-control" ngModel required>
+                                                        <option selected></option>
+                                                        <option *ngFor="let docen of docente"
+                                                            [value]="docen.id_docente">
+                                                            {{(docen.nombre_docente+" "+docen.apellido_docente)}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <!--Filtro Competencia-->
+                                            <div class="form-group col px-0">
+                                                <label for="inputDocenteA" class="text-white">Buscador
+                                                    Competencia</label>
+                                                <input type="text" class="form-control col-5"
+                                                    id="inputTextoBusquedaCompetencia"
+                                                    placeholder="Ingrese palabra clave"
+                                                    [(ngModel)]="nombreCompetenciaSelected"
+                                                    name="inputBusquedaCompetencia">
+                                            </div>
+                                            <div class="form-row pb-3">
+                                                <div class="form-group col">
+                                                    <label for="inputDocenteA" class="text-white">Competencia</label>
+                                                    <select [(ngModel)]="competenciaSelectedA" id="inputCompetenciaA"
+                                                        name="competenciaA" class="form-control"
+                                                        onfocus='if(this.options.length > 2){ this.size = 8; }'
+                                                        onblur='this.size=1;' onchange='this.size=1; this.blur();'
+                                                        ngModel required>
+                                                        <option class="col-auto px-0" selected></option>
+                                                        <option class="col-auto px-0" selected [value]=0>Sin Competencia
+                                                        </option>
+                                                        <option class="col-auto px-0"
+                                                            *ngFor="let compe of competencia | filterCompetencia: nombreCompetenciaSelected:materiaSelectedA:gradoSelectedA"
+                                                            [value]="compe.id_competencia">
+                                                            {{(compe.nombre_competencia)}}
+                                                        </option>
+                                                    </select>
+                                                    <!--el valor seleccionado es {{competenciaSelectedA}}-->
+                                                </div>
+                                            </div>
+                                            <!--Tabla de Resultados-->
+                                            <label for="inputState" class="text-white">Resultados:</label>
+                                            <div class="col container p-4 my bg-light rounded table-wrapper-scroll-y my-custom-scrollbar"
+                                                style="width: 95%; height: 450px">
+                                                <!--Resultado-->
+                                                <div class="row-1"
+                                                    *ngFor="let actividad of actividadVisualizar | filterActividad: nombreActividadSelected:materiaSelectedA:gradoSelectedA:docenteSelectedA:competenciaSelectedA">
+                                                    <div class="card mb-4 border-0" style="max-width: 1440px;">
+                                                        <div class="card-footer p-2 bg-warning rounded-top">
+                                                            <h5 class="card-title m-1">{{actividad.titulo_actividad}}
+                                                            </h5>
+                                                        </div>
+                                                        <div
+                                                            class="row no-gutters border border-top-0 border-secondary">
+                                                            <div class="col-md-10" style="max-width: 840px;">
+                                                                <div class="card-body p-2">
+                                                                    <p class="card-text ">Descripcion:
+                                                                        {{actividad.descripcion_actividad}}.</p>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Materia:
+                                                                                {{actividad.materia}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Grado:
+                                                                                {{actividad.id_grado}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Competencia:
+                                                                                {{actividad.competencia}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Profesor:
+                                                                                {{actividad.docente}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Autor:
+                                                                                {{actividad.autor}}</small></p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="card-footer bg-secondary row justify-content-md-center no-gutters p-1">
+                                                            <a class="btn bg-warning" data-toggle="modal"
+                                                                data-target="#mimodalejemplo2"
+                                                                (click)="getActividadinForm(actividad)">Seleccionar
+                                                                Actividad</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <hr class="style1">
+
+                                <!--Modificar Actividad-->
+                                <div class="container container pt-1 bg-secondary rounded-bottom">
+
+                                    <!--Actividad-->
+                                    <div>
+                                        <div class="contenedor py-3">
+                                            <!--Informacion de la Actividad-->
+                                            <form #frmModificarActividad="ngForm">
+
+                                                <mat-horizontal-stepper *ngIf="mostrarStepper" [linear]="isLinear" #stepper>
+                                                    <!-- Paso 1 -->
+                                                    <mat-step>
+                                                        <ng-template matStepLabel>Información</ng-template>
+                                                            <h3 style="cursor:context-menu" class="py-3 text-center text-white">Informacion
+                                                            de la Actividad</h3>
+
+                                                            <div class="form-group">
+                                                                <label for="inputNombreActividad" class="text-white ">Nombre de la
+                                                                    Actividad</label>
+                                                                <input type="text" name="titulo_actividad"
+                                                                    class="form-control col-md-8" id="inputNombreActividad"
+                                                                    placeholder="Nombre Actividad" required
+                                                                    [(ngModel)]="ActividadService.selectedActividad.titulo_actividad">
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="inputDescripcionActividad"
+                                                                    class="text-white">Descripcion de la Actividad</label>
+                                                                <textarea class="form-control" name="descripcion_actividad"
+                                                                    id="inputDescripcionActividad" rows="4"
+                                                                    placeholder="Descripcion ..." required
+                                                                    [(ngModel)]="ActividadService.selectedActividad.descripcion_actividad"></textarea>
+                                                            </div>
+                                                            <!-- Selectores -->
+                                                            <div class="form-row">
+                                                                <div class="form-group col-md-4">
+                                                                    <label for="inputMateriaActividad"
+                                                                        class="text-white">Materia</label>
+                                                                    <select name="id_materia" id="inputMateriaActividad"
+                                                                        class="form-control" ngModel required
+                                                                        [(ngModel)]="materiaSelectedAM">
+                                                                        <!--<option selected [value]='0'>- Materia -</option>-->
+                                                                        <option *ngFor="let mater of materia"
+                                                                            [value]="mater.id_materia">
+                                                                            {{mater.nombre_materia}}
+                                                                        </option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="form-group col-md-4">
+                                                                    <label for="inputGradoActivdad" class="text-white">Grado</label>
+                                                                    <select name="id_grado" id="inputGradoActivdad"
+                                                                        class="form-control" ngModel required
+                                                                        [(ngModel)]="gradoSelecteAM">
+                                                                        <option *ngFor="let grad of grado" [value]="grad.id_grado">
+                                                                            {{grad.nombre_grado}}
+                                                                        </option>
+                                                                    </select>
+                                                                </div>
+                                                                <div class="form-group col-md-4">
+                                                                    <label for="inputMiMateriaActivdad" class="text-white">Mis Materias</label>
+                                                                    <select [(ngModel)]="miMateriaSelectedA" name="id_materiaActiva" id="inputMiMateriaActivdad" class="form-control" ngModel required>
+                                                                        <option *ngFor="let ma of materiaActiva | filterMiMaterias: materiaSelectedAM:gradoSelecteAM:id_docenteAuth" [value]="ma.id_materiaActiva">
+                                                                            {{ma.nombre_materiaActiva}}
+                                                                        </option>
+                                                                    </select>
+                                                                </div>
+                                                                
+                                                            </div>
+                                                            <!--Filtro Competencia-->
+                                                            <div class="form-group col px-0">
+                                                                <label for="inputTextoBusquedaCompetenciaA"
+                                                                    class="text-white">Buscador Competencia</label>
+                                                                <input type="text" class="form-control col-5"
+                                                                    id="inputTextoBusquedaCompetenciaA"
+                                                                    placeholder="Ingrese palabra clave"
+                                                                    [(ngModel)]="nombreCompetenciaSelectedAct"
+                                                                    name="nombreCompetenciaSelectedA">
+                                                            </div>
+                                                            <div class="form-row pb-3">
+                                                                <div class="form-group col">
+                                                                    <label for="inputDocenteIA"
+                                                                        class="text-white">Competencia</label>
+                                                                    <select id="inputCompetenciaIA" name="id_competencia"
+                                                                        class="form-control" ngModel required
+                                                                        onfocus='if(this.options.length > 2){ this.size = 8; }'
+                                                                        onblur='this.size=1;' onchange='this.size=1; this.blur();'
+                                                                        [(ngModel)]="ActividadService.selectedActividad.id_competencia">
+                                                                        <option class="col-auto px-0" selected></option>
+                                                                        <option class="col-auto px-0" [value]=0>Sin Competencia
+                                                                        </option>
+                                                                        <option class="col-auto px-0"
+                                                                            *ngFor="let compe of competencia | filterCompetencia: nombreCompetenciaSelectedAct:ActividadService.selectedActividad.id_materia:ActividadService.selectedActividad.id_grado"
+                                                                            [value]="compe.id_competencia">
+                                                                            {{(compe.nombre_competencia)}}
+                                                                        </option>
+                                                                    </select>
+                                                                    <!--el valor seleccionado es {{ActividadService.selectedActividad.id_competencia}}-->
+                                                                </div>
+                                                            </div>
+                                                            
+
+                                                        
+                                                        <!-- Botones de navegación -->
+                                                        <div class="d-grid gap-4 d-md-flex justify-content-md-end">
+                                                            <button class="btn btn-primary rounded-pill" mat-button matStepperNext>Continuar </button>
+                                                        </div>  
+                                                        <hr class="style1">                          
+                                                    </mat-step>
+                                                    
+                                                    <!-- Paso 2 -->
+                                                    <mat-step>
+                                                        <ng-template matStepLabel>Contenido</ng-template>
+                                                        <!--Modificacion Contenido de la Actividad-->
+                                                        <div>
+                                                            <h3 style="cursor:context-menu" class="py-3 text-center text-white">
+                                                                Contenido de la Actividad
+                                                            </h3>
+                                                            <div class="contenedor py-3">
+                                                                <!--Contenido Original-->
+                                                                <label for="inputState" class="text-white">Contenido original de
+                                                                    la Actividad</label>
+                                                                <div class="col container p-4 my bg-light table-wrapper-scroll-y my-custom-scrollbar"
+                                                                    style="width: 95%; height: 90%">
+                                                                    <!-- -->
+                                                                    <div class="row-1">
+                                                                        <div class="card mb-4 border-0"
+                                                                            style="max-width: 1440px;">
+                                                                            <div class="card-footer p-2 bg-primary rounded-top">
+                                                                                <h5 class="card-title m-1">
+                                                                                    {{contenidoAct.nombre_CREA}}</h5>
+                                                                            </div>
+                                                                            <div
+                                                                                class="row no-gutters border border-top-0 border-secondary">
+                                                                                <div class="col-md-10"
+                                                                                    style="max-width: 840px;">
+                                                                                    <div class="card-body p-2">
+                                                                                        <p class="card-text ">Descripcion:
+                                                                                            {{contenidoAct.descripcion_CREA}}
+                                                                                        </p>
+                                                                                        <div>
+                                                                                            <p class="card-text"><small
+                                                                                                    class="text-muted">Materia:
+                                                                                                    {{contenidoAct.materia}}</small>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <div>
+                                                                                            <p class="card-text"><small
+                                                                                                    class="text-muted">Grado:
+                                                                                                    {{contenidoAct.id_grado}}</small>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <div>
+                                                                                            <p class="card-text"><small
+                                                                                                    class="text-muted">Tipo de
+                                                                                                    contenido:
+                                                                                                    {{contenidoAct.nombre_tipo_CREA}}</small>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <br>
+                                                                <form #frmBuscarContenido="ngForm"
+                                                                    (ngSubmit)="onBuscarContenido(frmBorrarContenido)">
+                                                                    <div class="form-row pb-2">
+                                                                        <div class="form-group col">
+                                                                            <!--Barra busqueda-->
+                                                                            <label for="inputNombreActividad"
+                                                                                class="text-white">Busqueda de Contenido</label>
+                                                                            <div class="">
+                                                                                <input type="text" class="form-control col-md-12 no-style"
+                                                                                    id="inputTextoBusqueda"
+                                                                                    placeholder="Busqueda por nombre"
+                                                                                    [(ngModel)]="nombreCREASelectedC"
+                                                                                    name="inputBusquedaContenido">
+                                                                                    
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="form-group col" style="margin-left: 50px;">
+                                                                            <label class="text-white">Subir Contenido Nuevo</label>
+                                                                            <div>
+                                                                                <input type="button" class="btn btnAddContent" data-toggle="modal"
+                                                                                    data-target="#modalContenidoNuevo" value="Añadir Contenido">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <!--Filtros-->
+                                                                    <label for="inputState" class="text-white">Filtros:</label>
+                                                                    <div class="form-row pb-3">
+                                                                        <div class="form-group col">
+                                                                            <label for="inputMateria"
+                                                                                class="text-white">Materia</label>
+                                                                            <select [(ngModel)]="materiaSelectedC"
+                                                                                id="inputMateria" name="materia"
+                                                                                class="form-control" required>
+                                                                                <option selected></option>
+                                                                                <option *ngFor="let mater of materia"
+                                                                                    [value]="mater.nombre_materia">
+                                                                                    {{mater.nombre_materia}}
+                                                                                </option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="form-group col">
+                                                                            <label for="inputGrado"
+                                                                                class="text-white">Grado</label>
+                                                                            <select [(ngModel)]="gradoSelectedC" id="inputGrado"
+                                                                                name="grado" class="form-control" ngModel
+                                                                                required>
+                                                                                <option selected></option>
+                                                                                <option *ngFor="let grad of grado"
+                                                                                    [value]="grad.id_grado">
+                                                                                    {{grad.nombre_grado}}
+                                                                                </option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="form-group col">
+                                                                            <label for="inputDocente"
+                                                                                class="text-white">Profesor</label>
+                                                                            <select [(ngModel)]="docenteSelectedC"
+                                                                                id="inputDocente" name="Docente"
+                                                                                class="form-control" ngModel required>
+                                                                                <option selected></option>
+                                                                                <option *ngFor="let docen of docente"
+                                                                                    [value]="docen.id_docente">
+                                                                                    {{(docen.nombre_docente+"
+                                                                                    "+docen.apellido_docente)}}</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="form-group col">
+                                                                            <label for="inputType" class="text-white">Tipo de
+                                                                                Contenido</label>
+                                                                            <select [(ngModel)]="tipoContenidoSelectedC"
+                                                                                id="inputType" name="tipoContenido"
+                                                                                class="form-control" required>
+                                                                                <option selected></option>
+                                                                                <option *ngFor="let tipCon of tipoContenido"
+                                                                                    [value]="tipCon.id_tipoContenido">
+                                                                                    {{tipCon.nombre_tipoContenido}}</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!--Tabla de Resultados-->
+                                                                    <label for="inputState"
+                                                                        class="text-white">Resultados:</label>
+                                                                    <div class="col container p-4 my bg-light rounded table-wrapper-scroll-y my-custom-scrollbar"
+                                                                        style="width: 95%; height: 450px">
+                                                                        <!--Resultado-->
+                                                                        <div class="row-1"
+                                                                            *ngFor="let contenidoREA of contenidoVisualizar | filterContent: nombreCREASelectedC:materiaSelectedC:gradoSelectedC:docenteSelectedC:tipoContenidoSelectedC:ID_TipoContenido_Taller">
+                                                                            <ng-container *ngIf="contenidoREA.nombre_tipo_CREA !== 'Retroalimentación Taller'">    
+                                                                                <div class="card mb-4 border-0"
+                                                                                    style="max-width: 1440px;">
+                                                                                    <div
+                                                                                        class="card-footer p-2 bg-primary rounded-top">
+                                                                                        <h5 class="card-title m-1">
+                                                                                            {{contenidoREA.nombre_CREA}}</h5>
+                                                                                    </div>
+                                                                                    <div
+                                                                                        class="row no-gutters border border-top-0 border-secondary">
+                                                                                        <div class="col-md-10"
+                                                                                            style="max-width: 840px;">
+                                                                                            <div class="card-body p-2">
+                                                                                                <p class="card-text ">Descripcion:
+                                                                                                    {{contenidoREA.descripcion_CREA}}.
+                                                                                                </p>
+                                                                                                <div>
+                                                                                                    <p class="card-text"><small
+                                                                                                            class="text-muted">Materia:
+                                                                                                            {{contenidoREA.materia}}</small>
+                                                                                                    </p>
+                                                                                                </div>
+                                                                                                <div>
+                                                                                                    <p class="card-text"><small
+                                                                                                            class="text-muted">Grado:
+                                                                                                            {{contenidoREA.id_grado}}</small>
+                                                                                                    </p>
+                                                                                                </div>
+                                                                                                <div>
+                                                                                                    <p class="card-text"><small
+                                                                                                            class="text-muted">Tipo
+                                                                                                            de
+                                                                                                            contenido:
+                                                                                                            {{contenidoREA.nombre_tipo_CREA}}</small>
+                                                                                                    </p>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                    <!--Boton Adjuntar Contenido-->
+                                                                                    <div
+                                                                                        class="card-footer bg-secondary row justify-content-md-center no-gutters p-1">
+                                                                                        <a class="btn btn-primary"
+                                                                                            data-toggle="modal"
+                                                                                            data-target="#mimodalejemplo2"
+                                                                                            (click)="saveDataContent(contenidoREA)">Adjuntar</a>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </ng-container>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                
+                                                        
+                                                        <!-- Botones de navegación -->
+                                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                                            <button class="btn btn-primary me-md-2 rounded-pill" style="margin-right: 15px;" mat-button matStepperPrevious>Atrás</button>
+                                                            <button class="btn btn-primary rounded-pill" mat-button matStepperNext>Continuar</button>
+                                                        </div>
+                                                        <hr class="style1">
+                                                        
+                                                    </mat-step>
+                            
+                                                    <!-- Paso 3 -->
+                                                    <mat-step>
+                                                        <ng-template matStepLabel>Quiz</ng-template>
+                                                        <!--Modificacion del Quiz-->
+                                                        <div>
+                                                            <h3 style="cursor:context-menu" class="py-3 text-center text-white">
+                                                                Quiz del Contenido</h3>
+                                                            <div class="contenedor py-3">
+                                                                <div class="form-group">
+                                                                    <label for="inputDescripcionQuiz"
+                                                                        class="text-white">Descripcion del Quiz</label>
+                                                                    <textarea class="form-control" name="descripcion_test"
+                                                                        id="inputDescripcionQuiz" rows="4"
+                                                                        placeholder="Descripcion ..." required
+                                                                        [(ngModel)]="ActividadService.selectedActividad.descripcion_test"></textarea>
+                                                                </div>
+                                                                <div class="container">
+                                                                    <!--Tabs-->
+                                                                    <div>
+                                                                        <label for="tituloPreguntasQuiz"
+                                                                            class="text-white">Preguntas del Quiz</label>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col">
+                                                                            <div class="card mt-3 tab-card">
+                                                                                <div class="card-header tab-card-header">
+                                                                                    <!--Opcion Tab-->
+                                                                                    <ul class="nav nav-tabs card-header-tabs"
+                                                                                        id="myTab" role="tablist">
+                                                                                        <li class="nav-item col">
+                                                                                            <a class="nav-link text-center"
+                                                                                                id="one-tab" data-toggle="tab"
+                                                                                                href="#pregunta1" role="tab"
+                                                                                                aria-controls="pregunta1"
+                                                                                                aria-selected="true">Pregunta
+                                                                                                1</a>
+                                                                                        </li>
+                                                                                        <li class="nav-item col">
+                                                                                            <a class="nav-link text-center"
+                                                                                                id="two-tab" data-toggle="tab"
+                                                                                                href="#pregunta2" role="tab"
+                                                                                                aria-controls="pregunta2"
+                                                                                                aria-selected="false">Pregunta
+                                                                                                2</a>
+                                                                                        </li>
+                                                                                        <li class="nav-item col">
+                                                                                            <a class="nav-link text-center"
+                                                                                                id="three-tab" data-toggle="tab"
+                                                                                                href="#pregunta3" role="tab"
+                                                                                                aria-controls="pregunta3"
+                                                                                                aria-selected="false">Pregunta
+                                                                                                3</a>
+                                                                                        </li>
+                                                                                    </ul>
+                                                                                </div>
+                                                                                <div class="tab-content" id="myTabContent">
+                                                                                    <!--Pregunta 1 Tabs-->
+                                                                                    <div class="tab-pane fade show active p-3"
+                                                                                        id="pregunta1" role="tabpanel"
+                                                                                        aria-labelledby="one-tab">
+                                                                                        <div class="form-group">
+                                                                                            <h5
+                                                                                                class="py-1 text-center text-dark">
+                                                                                                Pregunta 1</h5>
+                                                                                            <label for="inputPregunta1"
+                                                                                                class="text-dark">Escribir
+                                                                                                pregunta</label>
+                                                                                            <textarea class="form-control"
+                                                                                                name="Q1" id="inputPregunta1"
+                                                                                                rows="3" required
+                                                                                                [(ngModel)]="ActividadService.selectedActividad.Q1"
+                                                                                                placeholder="Pregunta ..."></textarea>
+                                                                                        </div>
+                                                                                        <label for="tituloCuatroRespuestas"
+                                                                                            class="text-dark">Escribir las
+                                                                                            cuatro posibles respuestas</label>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta1A"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                A)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A11"
+                                                                                                    id="inputRespuesta1A"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A11"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta1B"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                B)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A12"
+                                                                                                    id="inputRespuesta1B"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A12"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta1C"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                C)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A13"
+                                                                                                    id="inputRespuesta1C"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A13"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta1D"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                D)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A14"
+                                                                                                    id="inputRespuesta1D"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A14"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        
+                                                                                        <div class="form-grup row">
+                                                                                            <div class="col-4">
+                                                                                                <label for="inputSelectPreguntaCorrecta"
+                                                                                                class="text-dark">Seleccione la
+                                                                                                respuesta correcta</label>
+                                                                                                <select
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.CA1"
+                                                                                                    name="CA1"
+                                                                                                    id="inputRespuestaCorrecta1"
+                                                                                                    class="form-control" ngModel
+                                                                                                    required>
+                                                                                                    <option>A</option>
+                                                                                                    <option>B</option>
+                                                                                                    <option>C</option>
+                                                                                                    <option>D</option>
+                                                                                                </select>
+                                                                                            </div>
+                                                                                            <div class="col-8">
+                                                                                                <label for="inputRetroA1" class="text-dark">Retroalimentación</label>
+                                                                                                <textarea class="form-control" name="retroA1" id="inputRetroA1" rows="1" [(ngModel)]="ActividadService.selectedActividad.RQ1" placeholder="Retroalimentación ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <!--el valor seleccionado es {{respuestaCorrectaSelected1}}-->
+                                                                                    </div>
+                                                                                    <!--Pregunta 2 Tabs-->
+                                                                                    <div class="tab-pane fade p-3"
+                                                                                        id="pregunta2" role="tabpanel"
+                                                                                        aria-labelledby="two-tab">
+                                                                                        <div class="form-group">
+                                                                                            <h5
+                                                                                                class="py-1 text-center text-dark">
+                                                                                                Pregunta 2</h5>
+                                                                                            <label for="inputPregunta2"
+                                                                                                class="text-dark">Escribir
+                                                                                                pregunta</label>
+                                                                                            <textarea class="form-control"
+                                                                                                name="Q2" id="inputPregunta2"
+                                                                                                rows="3" required
+                                                                                                [(ngModel)]="ActividadService.selectedActividad.Q2"
+                                                                                                placeholder="Pregunta ..."></textarea>
+                                                                                        </div>
+                                                                                        <label for="tituloCuatroRespuestas"
+                                                                                            class="text-dark">Escribir las
+                                                                                            cuatro posibles
+                                                                                            respuestas</label>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta2A"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                A)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A21"
+                                                                                                    id="inputRespuesta2A"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A21"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta2B"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                B)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A22"
+                                                                                                    id="inputRespuesta2B"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A22"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta2C"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                C)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A23"
+                                                                                                    id="inputRespuesta2C"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A23"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta2D"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                D)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A24"
+                                                                                                    id="inputRespuesta2D"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A24"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        
+                                                                                        <div class="form-grup row">
+                                                                                            <div class="col-4">
+                                                                                                <label for="inputSelectPreguntaCorrecta" class="text-dark">Seleccione la
+                                                                                                    respuesta correcta</label>
+                                                                                                <select
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.CA2"
+                                                                                                    name="CA2"
+                                                                                                    id="inputRespuestaCorrecta2"
+                                                                                                    class="form-control" ngModel
+                                                                                                    required>
+                                                                                                    <option>A</option>
+                                                                                                    <option>B</option>
+                                                                                                    <option>C</option>
+                                                                                                    <option>D</option>
+                                                                                                </select>
+                                                                                            </div>
+                                                                                            <div class="col-8">
+                                                                                                <label for="inputRetroA2" class="text-dark">Retroalimentación</label>
+                                                                                                <textarea class="form-control" name="retroA2" id="inputRetroA2" rows="1" [(ngModel)]="ActividadService.selectedActividad.RQ2" placeholder="Retroalimentación ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <!--el valor seleccionado es {{respuestaCorrectaSelected1}}-->
+                                                                                    </div>
+                                                                                    <div class="tab-pane fade p-3"
+                                                                                        id="pregunta3" role="tabpanel"
+                                                                                        aria-labelledby="three-tab">
+                                                                                        <div class="form-group">
+                                                                                            <h5
+                                                                                                class="py-1 text-center text-dark">
+                                                                                                Pregunta 3</h5>
+                                                                                            <label for="inputPregunta3"
+                                                                                                class="text-dark">Escribir
+                                                                                                pregunta</label>
+                                                                                            <textarea class="form-control"
+                                                                                                name="Q3" id="inputPregunta3"
+                                                                                                rows="3" required
+                                                                                                [(ngModel)]="ActividadService.selectedActividad.Q3"
+                                                                                                placeholder="Pregunta ..."></textarea>
+                                                                                        </div>
+                                                                                        <label for="tituloCuatroRespuestas"
+                                                                                            class="text-dark">Escribir las
+                                                                                            cuatro posibles respuestas</label>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta3A"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                A)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A31"
+                                                                                                    id="inputRespuesta3A"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A31"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta3B"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                B)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A32"
+                                                                                                    id="inputRespuesta3B"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A32"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta3C"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                C)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A33"
+                                                                                                    id="inputRespuesta3C"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A33"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="form-group row">
+                                                                                            <label for="inputRespuesta3D"
+                                                                                                class="col-sm-2 col-form-label">Respuesta
+                                                                                                D)</label>
+                                                                                            <div class="col-sm-10">
+                                                                                                <textarea class="form-control"
+                                                                                                    name="A34"
+                                                                                                    id="inputRespuesta3D"
+                                                                                                    rows="1" required
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.A34"
+                                                                                                    placeholder="respuesta ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        
+                                                                                        <div class="form-grup row">
+                                                                                            <div class="col-4">
+                                                                                                <label for="inputSelectPreguntaCorrecta" class="text-dark">Seleccione la
+                                                                                                    respuesta correcta</label>
+                                                                                                <select
+                                                                                                    [(ngModel)]="ActividadService.selectedActividad.CA3"
+                                                                                                    name="CA3"
+                                                                                                    id="inputRespuestaCorrecta3"
+                                                                                                    class="form-control" ngModel
+                                                                                                    required>
+                                                                                                    <option>A</option>
+                                                                                                    <option>B</option>
+                                                                                                    <option>C</option>
+                                                                                                    <option>D</option>
+                                                                                                </select>
+                                                                                            </div>
+                                                                                            <div class="col-8">
+                                                                                                <label for="inputRetroA3" class="text-dark">Retroalimentación</label>
+                                                                                                <textarea class="form-control" name="retroA3" id="inputRetroA3" rows="1" [(ngModel)]="ActividadService.selectedActividad.RQ3" placeholder="Retroalimentación ..."></textarea>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <!--el valor seleccionado es {{respuestaCorrectaSelected1}}-->
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                
+                                                        
+                                                        <!-- Botones de navegación -->
+                                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                                            <button class="btn btn-primary me-md-2 rounded-pill" style="margin-right: 15px;" mat-button matStepperPrevious>Atrás</button>
+                                                            <button class="btn btn-primary rounded-pill" mat-button matStepperNext>Continuar</button>
+                                                        </div>
+                                                        <hr class="style1">
+                                                    </mat-step>
+                            
+                                                    <!-- Paso 4 -->
+                                                    <mat-step>
+                                                        <ng-template matStepLabel>Taller</ng-template>
+                                                        <!--Modificacion Taller de la Actividad-->
+                                                        <div>
+                                                            <h3 style="cursor:context-menu" class="py-3 text-center text-white">
+                                                                Taller de la Actividad</h3>
+                                                            <div class="contenedor py-3">
+                                                                <!--Taller Original-->
+                                                                <label for="inputState" class="text-white">Taller original de la
+                                                                    Actividad</label>
+                                                                <div class="col container p-4 my bg-light table-wrapper-scroll-y my-custom-scrollbar"
+                                                                    style="width: 95%; height: 95%">
+                                                                    <!-- -->
+                                                                    <div class="row-1">
+                                                                        <div class="card mb-4 border-0"
+                                                                            style="max-width: 1440px;">
+                                                                            <div class="card-footer p-2 bg-primary rounded-top">
+                                                                                <h5 class="card-title m-1">
+                                                                                    {{tallerAct.nombre_CREA}}</h5>
+                                                                            </div>
+                                                                            <div
+                                                                                class="row no-gutters border border-top-0 border-secondary">
+                                                                                <div class="col-md-10"
+                                                                                    style="max-width: 840px;">
+                                                                                    <div class="card-body p-2">
+                                                                                        <p class="card-text ">Descripcion:
+                                                                                            {{tallerAct.descripcion_CREA}}
+                                                                                        </p>
+                                                                                        <div>
+                                                                                            <p class="card-text"><small
+                                                                                                    class="text-muted">Materia:
+                                                                                                    {{tallerAct.materia}}</small>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <div>
+                                                                                            <p class="card-text"><small
+                                                                                                    class="text-muted">Grado:
+                                                                                                    {{tallerAct.id_grado}}</small>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <div>
+                                                                                            <p class="card-text"><small
+                                                                                                    class="text-muted">Tipo de
+                                                                                                    contenido:
+                                                                                                    {{tallerAct.nombre_tipo_CREA}}</small>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <br>
+                                                                <form #frmBuscarTaller="ngForm">
+                                                                    <div class="form-row pb-2">
+                                                                        <div class="form-group col">
+                                                                             <!--Barra busqueda-->
+                                                                            <label for="inputNombreTaller"
+                                                                            class="text-white">Busqueda del Taller</label>
+                                                                            <div class="form-inline">
+                                                                                <input type="text" class="form-control col-md-12"
+                                                                                    id="inputTextoBusquedaTaller"
+                                                                                    placeholder="Busqueda por nombre"
+                                                                                    [(ngModel)]="nombreTallerSelected"
+                                                                                    name="inputBusquedaTaller">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="form-group col" style="margin-left: 50px;">
+                                                                            <label class="text-white">Subir Contenido Nuevo</label>
+                                                                            <div>
+                                                                                <input type="button" class="btn btnAddContent" data-toggle="modal"
+                                                                                    data-target="#modalContenidoNuevo" value="Añadir Contenido">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    
+                                                                    <!--Filtros-->
+                                                                    <label for="inputFiltrosTaller"
+                                                                        class="text-white">Filtros:</label>
+                                                                    <div class="form-row pb-3">
+                                                                        <div class="form-group col">
+                                                                            <label for="inputMateriaTaller"
+                                                                                class="text-white">Materia</label>
+                                                                            <select [(ngModel)]="materiaTallerSelected"
+                                                                                id="inputMateriaTaller" name="materiaTaller"
+                                                                                class="form-control" ngModel required>
+                                                                                <option selected></option>
+                                                                                <option *ngFor="let mater of materia"
+                                                                                    [value]="mater.nombre_materia">
+                                                                                    {{mater.nombre_materia}}
+                                                                                </option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="form-group col">
+                                                                            <label for="inputGradoTaller"
+                                                                                class="text-white">Grado</label>
+                                                                            <select [(ngModel)]="gradoTallerSelected"
+                                                                                id="inputGradoTaller" name="gradoTaller"
+                                                                                class="form-control" ngModel required>
+                                                                                <option selected></option>
+                                                                                <option *ngFor="let grad of grado"
+                                                                                    [value]="grad.id_grado">
+                                                                                    {{grad.nombre_grado}}</option>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div class="form-group col">
+                                                                            <label for="inputDocenteTaller"
+                                                                                class="text-white">Profesor</label>
+                                                                            <select [(ngModel)]="docenteSelectedTaller"
+                                                                                id="inputDocenteTaller" name="DocenteTaller"
+                                                                                class="form-control" ngModel required>
+                                                                                <option selected></option>
+                                                                                <option *ngFor="let docen of docente"
+                                                                                    [value]="docen.id_docente">
+                                                                                    {{(docen.nombre_docente+"
+                                                                                    "+docen.apellido_docente)}}</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <!--Tabla de Resultados-->
+                                                                    <label for="inputState"
+                                                                        class="text-white">Resultados:</label>
+                                                                    <div class="col container p-4 my bg-light rounded table-wrapper-scroll-y my-custom-scrollbar"
+                                                                        style="width: 95%; height: 450px">
+                                                                        <!--Resultado-->
+                                                                        <div class="row-1"
+                                                                            *ngFor="let tallerREA of contenidoVisualizar | filterTaller: nombreTallerSelected:materiaTallerSelected:gradoTallerSelected:docenteSelectedTaller:ID_TipoContenido_Taller">
+                                                                            <div class="card mb-4 border-0"
+                                                                                style="max-width: 1440px;">
+                                                                                <div
+                                                                                    class="card-footer p-2 bg-primary rounded-top">
+                                                                                    <h5 class="card-title m-1">
+                                                                                        {{tallerREA.nombre_CREA}}</h5>
+                                                                                </div>
+                                                                                <div
+                                                                                    class="row no-gutters border border-top-0 border-secondary">
+                                                                                    <div class="col-md-10"
+                                                                                        style="max-width: 840px;">
+                                                                                        <div class="card-body p-2">
+                                                                                            <p class="card-text ">Descripcion:
+                                                                                                {{tallerREA.descripcion_CREA}}.
+                                                                                            </p>
+                                                                                            <div>
+                                                                                                <p class="card-text"><small
+                                                                                                        class="text-muted">Materia:
+                                                                                                        {{tallerREA.materia}}</small>
+                                                                                                </p>
+                                                                                            </div>
+                                                                                            <div>
+                                                                                                <p class="card-text"><small
+                                                                                                        class="text-muted">Grado:
+                                                                                                        {{tallerREA.id_grado}}</small>
+                                                                                                </p>
+                                                                                            </div>
+                                                                                            <div>
+                                                                                                <p class="card-text"><small
+                                                                                                        class="text-muted">Tipo
+                                                                                                        de
+                                                                                                        contenido:
+                                                                                                        {{tallerREA.nombre_tipo_CREA}}</small>
+                                                                                                </p>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <!--Boton Adjuntar Contenido-->
+                                                                                <div
+                                                                                    class="card-footer bg-secondary row justify-content-md-center no-gutters p-1">
+                                                                                    <a class="btn btn-primary"
+                                                                                        data-toggle="modal"
+                                                                                        data-target="#mimodalejemplo3"
+                                                                                        (click)="saveDataTaller(tallerREA)">Adjuntar</a>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                                                
+                                                        <!-- Botones de navegación -->
+                                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                                            <button class="btn btn-primary me-md-2 rounded-pill" style="margin-right: 15px;" mat-button matStepperPrevious>Atrás</button>
+                                                            <button class="btn btn-primary rounded-pill" mat-button matStepperNext>Continuar</button>
+                                                        </div>
+                                                        <hr class="style1">
+                                                    </mat-step>
+                                                
+                                                    <!-- Paso 5 -->
+                                                    <mat-step>
+                                                        <ng-template matStepLabel>Evaluación</ng-template>
+                                                        <!--Modificacion de la Evaluacion-->
+                                                        <div>
+                                                            <h3 style="cursor:context-menu" class="py-3 text-center text-white">
+                                                                Evaluación</h3>
+                                                            <div class="contenedor py-3">
+                                                                <div class="form-group">
+                                                                    <label for="inputDescripcionEvaluacion"
+                                                                        class="text-white">Descripcion de la
+                                                                        Evaluación</label>
+                                                                    <textarea class="form-control" name="descripcion_evaluacion"
+                                                                        id="inputDescripcionEvaluacion" rows="4" required
+                                                                        [(ngModel)]="ActividadService.selectedActividad.descripcion_evaluacion"
+                                                                        placeholder="Descripcion ..."></textarea>
+                                                                </div>
+                                                                <input type="button" class="btnAddQuestion" data-toggle="modal"
+                                                                        data-target="#modalAddQuestion" value="Añadir pregunta"
+                                                                        (click)="onClickAddQuestion()">
+                                                                <br>
+                                                                <div class="container">
+                                                                    <div>
+                                                                        <table class="tableQuestion table table-striped">
+                                                                            <tr>
+                                                                                <th class="thQuestion" *ngFor="let head of headersQuestion">
+                                                                                    {{head}}</th>
+                                                                            </tr>
+                                                                            <tr *ngFor="let row of questionList">
+                                                                                <td class="tdQuestion">{{row.id}}</td>
+                                                                                <td class="tdQuestion" *ngIf="row.type">{{row.question}}
+                                                                                </td>
+                                                                                <td class="tdQuestion" *ngIf="!row.type">
+                                                                                    {{row.question}}
+                                                                                    <ul>
+                                                                                        <li *ngFor="let row2 of row.options">{{row2.id}} -
+                                                                                            {{row2.question}}</li>
+                                                                                    </ul>
+                                                                                    <ul>
+                                                                                        Correcta: {{row.correct}}<br>
+                                                                                        Retroalimentación: {{row.retro}}
+                                                                                    </ul>
+                                                                                </td>
+                                                                                <td class="text-center">
+                                                                                    <button type="button" class="btn btn-primary btn-sm"
+                                                                                        data-toggle="modal" data-target="#modalAddQuestion"
+                                                                                        (click)="editQuestion(frmCrearPregunta,row)">
+                                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                                            height="16" fill="currentColor"
+                                                                                            class="bi bi-pencil" viewBox="0 0 16 16">
+                                                                                            <path
+                                                                                                d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z" />
+                                                                                        </svg>
+                                                                                    </button>
+                                                                                    <button type="button" class="btn btn-danger btn-sm"
+                                                                                        (click)="deleteQuestion(row)">
+                                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                                            height="16" fill="currentColor"
+                                                                                            class="bi bi-trash" viewBox="0 0 16 16">
+                                                                                            <path
+                                                                                                d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+                                                                                            <path fill-rule="evenodd"
+                                                                                                d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z" />
+                                                                                        </svg>
+                                                                                    </button>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </table>
+                                                                        <ol>
+                                                                            <li *ngFor="let acti of lista;let i=index">
+                                                                                {{acti}} <a (click)="borrar(i)" href="#">Borra?</a>
+                                                                            </li>
+                                                                        </ol>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <hr class="style1">
+                                                        <div class="d-flex align-items-center">
+                                                            <h5 style="color: white; margin-right: 30px; margin-left: 10px;">¿Desea adjuntar retroalimentación del taller?</h5>
+                                                            <h6 style="text-align: center; margin-bottom: 5px; font-weight: 600; margin-right: 2px ;">No</h6>
+                                                            <label class="switch">
+                                                                <input type="checkbox" [checked]="switchActivado" (change)="onSwitchChange()">Si
+                                                                <span class="slider"></span>
+                                                            </label>
+                                                            <h6 style="text-align: center; margin-bottom: 5px; font-weight: 600; margin-left: 2px ;">Sí</h6>
+                                                        </div>
+                                                                                                    
+                                                        <div *ngIf="switchActivado">
+                                                            <!-- Codigo Retroalimentación -->
+                                                            <div>
+                                                                <h3 style="cursor:context-menu" class="py-3 text-center text-white">Retroalimentacion del taller de la Actividad</h3>
+                                                                <div class="contenedor py-3">
+
+                                                                    <label for="inputState" class="text-white">Retroalimentacion Taller original de la
+                                                                        Actividad</label>
+                                                                    <div class="col container p-4 my bg-light table-wrapper-scroll-y my-custom-scrollbar"
+                                                                        style="width: 95%; height: 95%">
+                                                                        <!--RetroTaller Original-->
+                                                                        <div class="row-1">
+                                                                            <div class="card mb-4 border-0"
+                                                                                style="max-width: 1440px;">
+                                                                                <div class="card-footer p-2 bg-primary rounded-top">
+                                                                                    <h5 class="card-title m-1">
+                                                                                        {{retroTallerAct.nombre_CREA}}</h5>
+                                                                                </div>
+                                                                                <div
+                                                                                    class="row no-gutters border border-top-0 border-secondary">
+                                                                                    <div class="col-md-10"
+                                                                                        style="max-width: 840px;">
+                                                                                        <div class="card-body p-2">
+                                                                                            <p class="card-text ">Descripcion:
+                                                                                                {{retroTallerAct.descripcion_CREA}}
+                                                                                            </p>
+                                                                                            <div>
+                                                                                                <p class="card-text"><small
+                                                                                                        class="text-muted">Materia:
+                                                                                                        {{retroTallerAct.materia}}</small>
+                                                                                                </p>
+                                                                                            </div>
+                                                                                            <div>
+                                                                                                <p class="card-text"><small
+                                                                                                        class="text-muted">Grado:
+                                                                                                        {{retroTallerAct.id_grado}}</small>
+                                                                                                </p>
+                                                                                            </div>
+                                                                                            <div>
+                                                                                                <p class="card-text"><small
+                                                                                                        class="text-muted">Tipo de
+                                                                                                        contenido:
+                                                                                                        {{retroTallerAct.nombre_tipo_CREA}}</small>
+                                                                                                </p>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <br>
+
+                                                                    <form #frmBuscarRetroTaller="ngForm">
+                                                                        <div class="form-row pb-2">
+                                                                            <div class="form-group col">
+                                                                                <!--Barra busqueda-->
+                                                                                <label for="inputNombreRetroTaller" class="text-white">Busqueda de la retroalimentación del Taller</label>
+                                                                                <div class="form-inline">
+                                                                                    <input type="text" class="form-control col-md-12" id="inputTextoBusquedaRetroTaller" placeholder="Busqueda por nombre" [(ngModel)]="nombreRetroTallerSelected" name="inputBusquedaRetroTaller">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="form-group col" style="margin-left: 50px;">
+                                                                                <label class="text-white">Subir Contenido Nuevo</label>
+                                                                                <div>
+                                                                                    <input type="button" class="btn btnAddContent" data-toggle="modal"
+                                                                                        data-target="#modalContenidoNuevo" value="Añadir Contenido">
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <!--Filtros-->
+                                                                        <label for="inputFiltrosRetroTaller" class="text-white">Filtros:</label>
+                                                                        <div class="form-row pb-3">
+                                                                            <div class="form-group col">
+                                                                                <label for="inputMateriaRetroTaller" class="text-white">Materia</label>
+                                                                                <select [(ngModel)]="materiaRetroTallerSelected" id="inputMateriaRetroTaller" name="materiaRetroTaller" class="form-control" ngModel required>
+                                                                                    <option selected></option>
+                                                                                    <option *ngFor="let mater of materia" [value]="mater.nombre_materia">{{mater.nombre_materia}}
+                                                                                    </option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="form-group col">
+                                                                                <label for="inputGradoRetroTaller" class="text-white">Grado</label>
+                                                                                <select [(ngModel)]="gradoRetroTallerSelected" id="inputGradoRetroTaller" name="gradoRetroTaller" class="form-control" ngModel required>
+                                                                                    <option selected></option>
+                                                                                    <option *ngFor="let grad of grado" [value]="grad.id_grado">{{grad.nombre_grado}}</option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="form-group col">
+                                                                                <label for="inputDocenteRetroTaller" class="text-white">Profesor</label>
+                                                                                <select [(ngModel)]="docenteRetroSelectedTaller" id="inputDocenteRetroTaller" name="DocenteRetroTaller" class="form-control" ngModel required>
+                                                                                    <option selected></option>
+                                                                                    <option *ngFor="let docen of docente" [value]="docen.id_docente">{{(docen.nombre_docente+" "+docen.apellido_docente)}}</option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                        
+                                                                        <!--Tabla de Resultados-->
+                                                                        <label for="inputState" class="text-white">Resultados:</label>
+                                                                        <div class="col container p-4 my bg-light rounded table-wrapper-scroll-y my-custom-scrollbar" style="width: 95%; height: 450px">
+                                                                            <!--Resultado-->
+                                                                            <div class="row-1" *ngFor="let retrotallerREA of contenidoVisualizar | filterRetroTaller: nombreRetroTallerSelected:materiaRetroTallerSelected:gradoRetroTallerSelected:docenteRetroSelectedTaller:ID_TipoContenido_RetroTaller">
+                                                                                <!-- Agrega un *ngIf para filtrar por tipo de contenido -->
+                                                                                <ng-container *ngIf="retrotallerREA.nombre_tipo_CREA === 'Retroalimentación Taller'">
+                                                                                    <div class="card mb-4 border-0" style="max-width: 1440px;">
+                                                                                        <div class="card-footer p-2 bg-primary rounded-top">
+                                                                                            <h5 class="card-title m-1">{{retrotallerREA.nombre_CREA}}</h5>
+                                                                                        </div>
+                                                                                        <div class="row no-gutters border border-top-0 border-secondary">
+                                                                                            <div class="col-md-10" style="max-width: 840px;">
+                                                                                                <div class="card-body p-2">
+                                                                                                    <p class="card-text">Descripcion: {{retrotallerREA.descripcion_CREA}}.</p>
+                                                                                                    <div>
+                                                                                                        <p class="card-text"><small class="text-muted">Materia: {{retrotallerREA.materia}}</small></p>
+                                                                                                    </div>
+                                                                                                    <div>
+                                                                                                        <p class="card-text"><small class="text-muted">Grado: {{retrotallerREA.id_grado}}</small></p>
+                                                                                                    </div>
+                                                                                                    <div>
+                                                                                                        <p class="card-text"><small class="text-muted">Tipo de contenido: {{retrotallerREA.nombre_tipo_CREA}}</small></p>
+                                                                                                    </div>  
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <!--Boton Adjuntar Contenido-->
+                                                                                        <div class="card-footer bg-secondary row justify-content-md-center no-gutters p-1">
+                                                                                            <a class="btn btn-primary" data-toggle="modal" data-target="#mimodalejemplo7" (click)="saveDataRetroTaller(retrotallerREA)" >Adjuntar Retroalimentacion</a>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </ng-container>
+                                                                            </div>
+                                                                        </div>
+                                                                        
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <br>
+                                                        <!-- Botones de navegación -->
+                                                        <div class="d-grid gap-2 d-md-flex">
+                                                            <button class="btn btn-primary me-md-2 rounded-pill" style="margin-right: 15px;" mat-button matStepperPrevious>Atrás</button>
+                                                            <!-- <button mat-button (click)="stepper.reset()">Reiniciar</button> -->
+                                                        </div>
+                                                        <hr class="style1">
+
+                                                        <!--Boton Modificar Actividad-->
+                                                        <div class="bg-secondary row pb-4 justify-content-md-center no-gutters">
+                                                            <a class="btn bg-warning px-5 py-4 font-weight-bold"
+                                                                data-toggle="modal" data-target="#mimodalejemplo"
+                                                                (click)="onModificarActividad(frmModificarActividad)">Modificar
+                                                                Actividad</a>
+                                                        </div>
+                                                        <hr class="style1">
+                                                    </mat-step>
+                                                </mat-horizontal-stepper>
+                                            </form> 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Tab 2-->
+                            <div class="tab-pane fade" id="nav-Pregunta2" role="tabpanel"
+                                aria-labelledby="nav-Pregunta2-tab">
+                                <!--Buscar Actividad-->
+                                <div>
+                                    <div class="contenedor py-3">
+                                        <form #frmBuscarActividad2="ngForm">
+                                            <div class="form-group">
+                                                <!--Barra busqueda-->
+                                                <br>
+                                                <label for="inputNombreActividad2" class="text-white">Busqueda de
+                                                    Actividad</label>
+                                                <div class="form-inline">
+                                                    <input type="text" class="form-control col-md-8"
+                                                        id="inputTextoBusquedaActividad2"
+                                                        placeholder="Busqueda por nombre de la Actividad"
+                                                        [(ngModel)]="nombreActividadSelected2"
+                                                        name="inputBusquedaActividad2">
+                                                </div>
+                                            </div>
+                                            <label for="inputState2" class="text-white">Filtros:</label>
+                                            <div class="form-row pb-3">
+                                                <!--Filtros-->
+                                                <div class="form-group col-4">
+                                                    <label for="inputMateriaA2" class="text-white">Materia</label>
+                                                    <select [(ngModel)]="materiaSelectedA2" id="inputMateriaA2"
+                                                        name="materiaA2" class="form-control" ngModel required>
+                                                        <option selected></option>
+                                                        <option *ngFor="let mater of materia"
+                                                            [value]="mater.id_materia">{{mater.nombre_materia}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col-4">
+                                                    <label for="inputGradoA2" class="text-white">Grado</label>
+                                                    <select [(ngModel)]="gradoSelectedA2" id="inputGradoA2"
+                                                        name="gradoA2" class="form-control" ngModel required>
+                                                        <option selected></option>
+                                                        <option *ngFor="let grad of grado" [value]="grad.id_grado">
+                                                            {{grad.nombre_grado}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <!--Filtro Competencia-->
+                                            <div class="form-group col px-0">
+                                                <label for="inputDocenteA2" class="text-white">Buscador
+                                                    Competencia</label>
+                                                <input type="text" class="form-control col-5"
+                                                    id="inputTextoBusquedaCompetencia2"
+                                                    placeholder="Ingrese palabra clave"
+                                                    [(ngModel)]="nombreCompetenciaSelected2"
+                                                    name="inputBusquedaCompetencia2">
+                                            </div>
+                                            <div class="form-row pb-3">
+                                                <div class="form-group col">
+                                                    <label for="inputDocenteA2" class="text-white">Competencia</label>
+                                                    <select [(ngModel)]="competenciaSelectedA2" id="inputCompetenciaA2"
+                                                        name="competenciaA2" class="form-control"
+                                                        onfocus='if(this.options.length > 2){ this.size = 8; }'
+                                                        onblur='this.size=1;' onchange='this.size=1; this.blur();'
+                                                        ngModel required>
+                                                        <option class="col-auto px-0" selected></option>
+                                                        <option class="col-auto px-0" selected [value]=0>Sin Competencia
+                                                        </option>
+                                                        <option class="col-auto px-0"
+                                                            *ngFor="let compe of competencia | filterCompetencia: nombreCompetenciaSelected2:materiaSelectedA2:gradoSelectedA2"
+                                                            [value]="compe.id_competencia">
+                                                            {{(compe.nombre_competencia)}}
+                                                        </option>
+                                                    </select>
+                                                    <!--el valor seleccionado es {{competenciaSelectedA}}-->
+                                                </div>
+                                            </div>
+                                            <!--Tabla de Resultados-->
+                                            <label for="inputState2" class="text-white">Resultados:</label>
+                                            <div class="col container p-4 my bg-light rounded table-wrapper-scroll-y my-custom-scrollbar"
+                                                style="width: 95%; height: 450px">
+                                                <!--Resultado-->
+                                                <div class="row-1"
+                                                    *ngFor="let actividad of actividadVisualizar | filterActividad: nombreActividadSelected2:materiaSelectedA2:gradoSelectedA2:id_docenteAuth:competenciaSelectedA2">
+                                                    <div class="card mb-4 border-0" style="max-width: 1440px;">
+                                                        <div class="card-footer p-2 bg-warning rounded-top">
+                                                            <h5 class="card-title m-1">{{actividad.titulo_actividad}}
+                                                            </h5>
+                                                        </div>
+                                                        <div
+                                                            class="row no-gutters border border-top-0 border-secondary">
+                                                            <div class="col-md-10" style="max-width: 840px;">
+                                                                <div class="card-body p-2">
+                                                                    <p class="card-text ">Descripcion:
+                                                                        {{actividad.descripcion_actividad}}.</p>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Materia:
+                                                                                {{actividad.materia}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Grado:
+                                                                                {{actividad.id_grado}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Competencia:
+                                                                                {{actividad.competencia}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Profesor:
+                                                                                {{actividad.docente}}</small></p>
+                                                                    </div>
+                                                                    <div>
+                                                                        <p class="card-text"><small
+                                                                                class="text-muted">Autor:
+                                                                                {{actividad.autor}}</small></p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="card-footer bg-secondary row justify-content-md-center no-gutters p-1">
+                                                            <a class="btn bg-warning" data-toggle="modal"
+                                                                data-target="#mimodalejemplo5"
+                                                                (click)="seccionActivity(actividad)">Seleccionar
+                                                                Actividad</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <hr class="style1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Confirmar Actividad Modificada -->
+    <div class="modal fade" id="mimodalejemplo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Mensaje</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" *ngIf="subiendo">
+                    Subiendo Actividad Modificada.
+                </div>
+                <div class="modal-body text-info" *ngIf="correcto1">
+                    Tu Actividad ha sido Actualizada correctamente.
+                </div>
+                <div class="modal-body text-info" *ngIf="correcto2">
+                    La Actividad se ha modificado y creado como tu Actividad .
+                </div>
+                <div class="modal-body text-danger" *ngIf="error1">
+                    La Actividad no se ha podido modificar. Verifica que has ingresado todos los
+                    datos requeridos.
+                </div>
+                <div class="modal-body text-danger" *ngIf="error2">
+                    No has seleccionado una Actividad para modificar.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Actividad Seleccionada-->
+    <div class="modal fade" id="mimodalejemplo2" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Mensaje</h5>
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Se ha seleccionando una Actividad. Toda la informacion de esta actividad se ha cargado
+                    para que la puedas revisar y modificar.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Contenido Cambiado -->
+    <div class="modal fade" id="mimodalejemplo3" tabindex="-1" role="dialog" aria-labelledby="myModalLabel3">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Mensaje</h5>
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Se ha cambiado el Contenido de la Actividad que estas
+                    modificando.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--Modal Crear Pregunta-->
+    <div class="modal fade" id="modalAddQuestion" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Crear Pregunta</h5>
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form #frmCrearPregunta="ngForm">
+                        <!--<div class="form-group">
+                            <label for="inputNombrePregunta" class="text-white ">Nombre de la Actividad</label>
+                            <input type="text" name="nombre_pregunta" class="form-control col-md-8" id="inputNombrePregunta" placeholder="Nombre Actividad" required [(ngModel)]="nombre_actividad">
+                        </div>-->
+                        <label for="">A continuación, podrá realizar preguntas de tipo opción múltiple y/o falso o verdadero, teniendo en cuenta que podrá agregar de dos a cuatro opciones por pregunta.</label>
+                        <input [value]="0" class="radioBtn" style="visibility: hidden;" [(ngModel)]="sh" name="sh" type="radio" [checked]="!isChecked" />
+
+                        <!-- <div class="form-group divRadioBtn" id="masOpciones">
+                            <label for="">Tipo de pregunta:</label>
+                            CODIGO PREGUNTA ABIERTA
+                            <input [value]="1" class="radioBtn" [(ngModel)]="sh" name="sh" type="radio"
+                                [checked]="isChecked" />Abierta -->
+                        <!-- </div> -->
+
+                        <div class="form-group">
+                            <label for="inputDescripcionPregunta" class="text-white"></label>Ingrese pregunta:
+                            <textarea class="form-control" name="descripcion_Pregunta" id="inputDescripcionPregunta"
+                                rows="4" required [(ngModel)]="descripcion_Pregunta"
+                                placeholder="Escriba aquí la pregunta"></textarea>
+                        </div>
+                        <!-- <div *ngIf="sh == 1"></div> -->
+                        <div *ngIf="sh == 0">
+                            <label for="">Agregue las cuatro posibles respuestas:</label>
+                            <div>
+                                <div class="form-group row">
+                                    <label for="inputRespuesta1AE" class="col-sm-2 col-form-label">Respuesta</label>
+                                    <div class="col-sm-10">
+                                        <textarea class="form-control" name="respuesta11E" id="inputRespuesta1AE"
+                                            rows="1" [(ngModel)]="respuesta11E"
+                                            placeholder="respuesta ..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="row pb-4 justify-content-md-center no-gutters">
+                                    <a class="btn bg-warning" (click)="onCrearRespuesta(frmCrearPregunta)">Adicionar
+                                        respuesta</a>
+                                </div>
+                                
+                                <div>
+                                    <table class="tableQuestion">
+                                        <tr>
+                                            <th class="thQuestion" *ngFor="let head of headersQuestionOptions">{{head}}
+                                            </th>
+                                        </tr>
+                                        <tr *ngFor="let row of questionOptionsList">
+                                            <td class="text-center">{{row.id}}</td>
+                                            <td class="text-center">{{row.question}}</td>
+                                            <td class="text-center">
+                                                <button type="button" class="btn btn-danger btn-sm"
+                                                    (click)="deleteQuestionOption(row)">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                        fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                                        <path
+                                                            d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z" />
+                                                        <path fill-rule="evenodd"
+                                                            d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z" />
+                                                    </svg>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <label for="inputSelectPreguntaCorrectaE" class="text-dark">Seleccione la respuesta
+                                    correcta:</label>
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <!-- <label for="inputRespuestaCorrecta1E">Respuesta Correcta</label> -->
+                                            <select [(ngModel)]="respuestaCorrectaESelected1" name="respuestaCorrectaESelected1" id="inputRespuestaCorrecta1E"
+                                                placeholder="Selecciona una opción" class="form-control" required>
+                                                <option *ngFor="let option of questionOptionsList" [value]="option.id">{{option.id}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" name="retro" id="inputRetro" placeholder="Retroalimentación" [(ngModel)]="retroA">
+                                        </div>
+                                    </div>
+                                </div>
+                                    
+                            </div>
+                        </div>
+                        <div class="row pb-4 justify-content-md-center no-gutters">
+                            <input id="closeModal" name="prodId" type="hidden" value="xm234jq" data-dismiss="modal">
+                            <!-- //ngif para que lea un 1 o 0 -->
+                            <div *ngIf="clickorigin; then thenBlock else elseBlock"></div>
+                            <ng-template #thenBlock><a class="btn bg-warning px-5 py-4 font-weight-bold"
+                                (click)="onEditP(frmCrearPregunta)">Actualizar</a></ng-template>
+                            <ng-template #elseBlock> <a class="btn bg-warning px-5 py-4 font-weight-bold"
+                                (click)="onCrearAgregarP(frmCrearPregunta)">Crear</a></ng-template>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Modal preguntas evalucaion -->
+
+    <div class="modal fade" id="mimodalejemplo6" tabindex="-1" role="dialog" aria-labelledby="myModalLabel6">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Editar pregunta</h5>
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- hacer formulario para editar -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Taller Cambiado-->
+    <div class="modal fade" id="mimodalejemplo4" tabindex="-1" role="dialog" aria-labelledby="myModalLabel4">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Mensaje</h5>
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Se ha cambiado el Taller de la Actividad que estas
+                    modificando.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal RetroTaller Cambiado-->
+    <div class="modal fade" id="mimodalejemplo7" tabindex="-1" role="dialog" aria-labelledby="myModalLabel4">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Mensaje</h5>
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Se ha cambiado la Retroalimentacion del Taller de la Actividad que estas
+                    modificando.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal Adjuntar NuevoContenido-->
+    <div class="modal fade bd-example-modal-lg" id="modalContenidoNuevo" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-primary container m-auto pb-2 rounded-top text-center">
+                    <h2 class="mt-1 pt-1 m" style="padding-left: 270px;">Subir Contenido</h2>
+                    
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body text-info">
+                    <div class="container bg-secondary pt-1 rounded-bottom">
+                        <div>
+                            <h4 class="py-3 text-center text-white">Información del Contenido</h4>
+                            <form #frmSubirContenido="ngForm" (submit)="onSubirContenido(frmSubirContenido)">
+                                <div class="form-group">
+                                    <label for="inputNombreContenido" class="text-white">Nombre del Contenido</label>
+                                    <input type="text" name="nombre_CREA" class="form-control col-md-8" id="inputNombreContenido" placeholder="Nombre del Contenido" required
+                                        #nombreCREA="ngModel" [(ngModel)]="ContentREAService.selectedContenidoREA.nombre_CREA">
+                                </div>
+                                <div class="form-group">
+                                    <label for="inputDescripcionContenido" class="text-white">Descripción del Contenido</label>
+                                    <textarea class="form-control" name="descripcion_CREA" id="inputDescripcionContenido" rows="2" required
+                                        #descripcionCREA="ngModel" [(ngModel)]="ContentREAService.selectedContenidoREA.descripcion_CREA" placeholder="Descripción ..."></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label for="inputMateria" class="text-white">Materia</label>
+                                        <select [(ngModel)]="materiaSelected" name="materia" id="inputMateria" class="form-control" required>
+                                            <option hidden></option>
+                                            <option *ngFor="let mater of materia" [value]="mater.id_materia">{{mater.nombre_materia}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col">
+                                        <label for="inputGrado" class="text-white">Grado</label>
+                                        <select [(ngModel)]="gradoSelected" name="grado" id="inputGrado" class="form-control" required>
+                                            <option hidden></option>
+                                            <option *ngFor="let grad of grado" [value]="grad.id_grado">{{grad.nombre_grado}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col">
+                                        <label for="inputType" class="text-white">Tipo de Contenido</label>
+                                        <select [(ngModel)]="tipoContenidoSelected" name="tipoContenido" id="inputType" class="form-control" required>
+                                            <option hidden></option>
+                                            <option *ngFor="let tipCon of tipoContenido" [value]="tipCon.id_tipoContenido">{{tipCon.nombre_tipoContenido}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="text-white">Seleccionar Contenido</label>
+                                    <div class="input-group">
+                                        <div class="custom-file col-md-8">
+                                            <input type="file" class="custom-file-input" id="inputGroupFileContenido" aria-describedby="inputGroupFileAddon01"
+                                                (change)="onFileChange($event)">
+                                            <label class="custom-file-label" for="inputGroupFileContenido">{{nombreContenido}}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Boton Crear Contenido-->
+                                <div class="row pb-4 justify-content-md-center no-gutters">
+                                    <a class="btn bg-primary px-5 py-4 font-weight-bold" data-toggle="modal" style="color: black;" data-target="#mimodalContenido" (click)="onSubirContenido(frmSubirContenido)">Subir Contenido</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+
+    <!--Modal Subir Contenido-->
+    <div class="modal fade" id="mimodalContenido" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Mensaje</h5>
+                    <!-- <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button> -->
+                </div>
+                <div class="modal-body text-info" *ngIf="correcto">
+                    El contenido ha sido subido y su informacion guardada en el servidor.
+                </div>
+                <div class="modal-body text-danger" *ngIf="error">
+                    El contenido no se ha podido subir. Verifica que has ingresado todos los 
+                    datos requeridos.
+                </div>
+                <div class="modal-body text-danger" *ngIf="error2">
+                    El contenido no se ha podido subir. Verifica que has seleccionado el contenido a subir.
+                </div>
+                <div class="modal-body" *ngIf="subiendo">
+                    Subiendo el contenido. Espere por favor.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Activar Secciones Actividad-->
+    <div class="modal fade" id="mimodalejemplo5" tabindex="-1" role="dialog" aria-labelledby="myModalLabel5">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title" id="myModalLabel">Actividad Selecionada</h5>
+                    <button class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-light">
+                    <div>
+                        <div>
+                            <h3 style="cursor:context-menu" class="text-center bg-warning py-4">
+                                {{actividadToSave2.titulo_actividad}}</h3>
+                        </div>
+                        <div class="row-1">
+                            <div class="card mb-4 border-0" style="max-width: 1440px;">
+                                <div class="row no-gutters">
+                                    <div class="col-md-10" style="max-width: 840px;">
+                                        <div class="card-body p-2">
+                                            <div>
+                                                <h5 class="">Descripcion: {{actividadToSave2.descripcion_actividad}}
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <p class="card-text"><small class="text-muted">Materia:
+                                                        {{actividadToSave2.materia}}</small>
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <p class="card-text"><small class="text-muted">Grado:
+                                                        {{actividadToSave2.id_grado}}</small>
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <p class="card-text"><small class="text-muted">Competencia:
+                                                        {{actividadToSave2.competencia}}</small></p>
+                                            </div>
+                                            <div>
+                                                <p class="card-text"><small class="text-muted">Profesor:
+                                                        {{actividadToSave2.docente}}</small>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="style1">
+
+                        <!--Estado Secciones Actividad-->
+                        <div>
+                            <h5 style="cursor:context-menu" class="">Secciones de la Actividad:</h5>
+                        </div>
+                        <div class="row-1">
+                            <div class="card mb-4 border-0">
+                                <div class="row no-gutters ">
+                                    <div class="col">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-text">Taller</h6>
+                                            <div>
+                                                <a class="card-text"><small>Estado: </small></a>
+                                                <a *ngIf="tallerActivado" class="text-info"> Activado</a>
+                                                <a *ngIf="tallerDesactivado" class="text-danger"> Desactivado</a>
+                                            </div>
+                                            <div *ngIf="tallerActivado">
+                                                <div class="row pt-3 no-gutters">
+                                                    <button type="button"
+                                                        class="btn btn-default bg-danger font-weight-bold"
+                                                        (click)="desactivarTaller()">Desactivar</button>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="tallerDesactivado">
+                                                <div class="row pt-3 no-gutters">
+                                                    <button type="button"
+                                                        class="btn btn-default bg-info font-weight-bold"
+                                                        (click)="activarTaller()">Activar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col my-auto">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-text">Evaluacion</h6>
+                                            <div>
+                                                <a class="card-text"><small>Estado: </small></a>
+                                                <a *ngIf="evaluacionActivado" class="text-info"> Activado</a>
+                                                <a *ngIf="evaluacionDesactivado" class="text-danger"> Desactivado</a>
+                                            </div>
+                                            <div *ngIf="evaluacionActivado">
+                                                <div class="row pt-3 no-gutters">
+                                                    <button type="button"
+                                                        class="btn btn-default bg-danger font-weight-bold"
+                                                        (click)="desactivarEvaluacion()">Desactivar</button>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="evaluacionDesactivado">
+                                                <div class="row pt-3 no-gutters">
+                                                    <button type="button"
+                                                        class="btn btn-default bg-info font-weight-bold"
+                                                        (click)="activarEvaluacion()">Activar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col my-auto">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-text">Retroalimentacion</h6>
+                                            <div>
+                                                <a class="card-text"><small>Estado: </small></a>
+                                                <a *ngIf="retroalimentacionActivado" class="text-info"> Activado</a>
+                                                <a *ngIf="retroalimentacionDesactivado" class="text-danger"> Desactivado</a>
+                                            </div>
+                                            <div *ngIf="retroalimentacionActivado">
+                                                <div class="row pt-3 no-gutters">
+                                                    <button type="button" class="btn btn-default bg-danger font-weight-bold" (click)="desactivarRetroalimentacion()">Desactivar</button>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="retroalimentacionDesactivado">
+                                                <div class="row pt-3 no-gutters">
+                                                    <button type="button" class="btn btn-default bg-info font-weight-bold" (click)="activarRetroalimentacion()">Activar</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="style1">
+                    </div>
+                </div>
+
+                <div class="modal-footer justify-content-md-center no-gutters bg-light py-1">
+                    <button class="btn btn-default bg-warning font-weight-bold" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

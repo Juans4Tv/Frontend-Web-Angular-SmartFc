@@ -1,0 +1,171 @@
+.mat-stepper-horizontal {
+    margin-top : 8px ;
+}
+ 
+.mat-mdc-form-field {
+    margin-top : 10px ;
+}
+.text-danger1{
+    background-color: transparent;
+    width: 35%;
+    color: red;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.text-danger1:hover{
+    background-color: black;
+    transform: scale(1.05);
+}
+/* Estilos base para el contenedor del switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+/* Estilos para el input (checkbox) oculto */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+  
+  /* Estilos para el control visual del switch */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc; /* Color de fondo cuando está desactivado */
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+  
+  /* Estilos para el control visual del switch cuando está activado */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white; /* Color de fondo cuando está activado */
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+  
+  /* Estilos para el switch cuando está activado */
+input:checked + .slider {
+    background-color: #ffc107; /* Cambia el color de fondo cuando está activado */
+}
+  
+  /* Estilos para el control visual del switch cuando está activado */
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px); /* Mueve el control visual a la posición activada */
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+  
+/* Cambiar el color del botón a verde cuando se pasa el cursor sobre él */
+.btn.btn-primary:hover {
+    background-color: #4CAF50; /* Cambia al color verde que desees */
+    color: white; /* Cambia el color del texto para que sea legible en el fondo verde */
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.btnAddQuestion {
+    background-color: #28a745;
+    width: 20%;
+    height: 40px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    border-color: black;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+  
+.btnAddQuestion:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+}
+
+.btnAddContent{
+    background-color: #007bff;
+    width: 30%;
+    height: 40px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    border-color: black;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;    
+}
+
+.btnAddContent:hover {
+    background-color: blue;
+    transform: scale(1.05);
+}
+
+.text-danger{
+    font-size: 16px;
+    font-weight: 500;
+}
+  
+.tableQuestion {
+    width: 100%;
+    border-radius: 10px;
+    background: #eee;
+}
+ 
+.thQuestion, .tdQuestion {
+    width: auto;
+    text-align: center;
+    vertical-align: top;
+    border-spacing: 0;
+    padding: 0.3em;
+}
+ 
+.divRadioBtn{
+     display: flex;
+}
+
+.radioBtn{
+    margin-right: 10px;
+    height: 24px;
+}
+
+.tooltip-container {
+    position: relative;
+}
+  
+.tooltip {
+    visibility: hidden;
+    width: 50%;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 200;
+    bottom: 0%;
+    left: 55%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+  
+.tooltip-container:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
