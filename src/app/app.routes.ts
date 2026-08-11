@@ -1,4 +1,5 @@
 import { RouterModule, Routes } from '@angular/router';
+import { DocenteGuard, AdminGuard } from './guards/auth.guard';
 
 import {
     InicioProfesoresComponent,
@@ -24,22 +25,22 @@ import {
 const app_routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'registroProfesor', component: RegistroUsuarioComponent },
-    { path: 'inicioProfesores', component: InicioProfesoresComponent },
-    { path: 'InformacionProfesor', component: InfromacionDocenteComponent },
-    { path: 'AdministrarProfesor', component: AdministrarDocenteComponent },
-    { path: 'subirContenido', component: SubirContenidoComponent },
-    { path: 'borrarContenido', component: BorrarContenidoComponent },
-    { path: 'crearActividad', component: CrearActividadComponent },
-    { path: 'modificarActividad', component: ModificarActividadComponent },
-    { path: 'borrarActividad', component: BorrarActividadComponent },
-    { path: 'busqueda', component: BusquedaComponent },
-    { path: 'inicioAdmin', component: InicioAdminComponent },
-    { path: 'gestionarCompetenciasAdmin', component: GestionarCompetenciasAdminComponent },
-    { path: 'gestionarUsuariosAdmin', component: GestionarUsuariosAdminComponent },
-    { path: 'gestionarColegioAdmin', component: GestionarColegioAdminComponent },
+    { path: 'inicioProfesores', component: InicioProfesoresComponent, canActivate: [DocenteGuard] },
+    { path: 'InformacionProfesor', component: InfromacionDocenteComponent, canActivate: [DocenteGuard] },
+    { path: 'AdministrarProfesor', component: AdministrarDocenteComponent, canActivate: [DocenteGuard] },
+    { path: 'subirContenido', component: SubirContenidoComponent, canActivate: [DocenteGuard] },
+    { path: 'borrarContenido', component: BorrarContenidoComponent, canActivate: [DocenteGuard] },
+    { path: 'crearActividad', component: CrearActividadComponent, canActivate: [DocenteGuard] },
+    { path: 'modificarActividad', component: ModificarActividadComponent, canActivate: [DocenteGuard] },
+    { path: 'borrarActividad', component: BorrarActividadComponent, canActivate: [DocenteGuard] },
+    { path: 'busqueda', component: BusquedaComponent, canActivate: [DocenteGuard] },
+    { path: 'inicioAdmin', component: InicioAdminComponent, canActivate: [AdminGuard] },
+    { path: 'gestionarCompetenciasAdmin', component: GestionarCompetenciasAdminComponent, canActivate: [AdminGuard] },
+    { path: 'gestionarUsuariosAdmin', component: GestionarUsuariosAdminComponent, canActivate: [AdminGuard] },
+    { path: 'gestionarColegioAdmin', component: GestionarColegioAdminComponent, canActivate: [AdminGuard] },
     { path: 'busquedaVisitante', component: BusquedaVisitanteComponent },
-    { path: 'dudas', component: DudasComponent },
-    { path: 'metricas', component: MetricasComponent },
+    { path: 'dudas', component: DudasComponent, canActivate: [DocenteGuard] },
+    { path: 'metricas', component: MetricasComponent, canActivate: [DocenteGuard] },
     { path: '', pathMatch: 'full', redirectTo: 'login' },
     { path: '**', redirectTo: 'login' }
 ];

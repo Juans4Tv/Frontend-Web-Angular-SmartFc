@@ -5,6 +5,7 @@ import { tap } from 'rxjs/operators';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { ActividadI } from '../models/actividad';
 import { Review } from '../models/review';
+import { getApiUrl } from './api-config';
 
 
 @Injectable()
@@ -22,50 +23,50 @@ export class ActividadService {
 
   //Servicio para crear la Actividad en MongoDB
   createActivity(actividad:ActividadI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createActivity`, actividad);
+    return this.httpClient.post(`${getApiUrl()}/createActivity`, actividad);
   }
 
   //Servicio llamar una Actividad en MongoDB
   loadActivity(id:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadActivity`, id);
+    return this.httpClient.post(`${getApiUrl()}/loadActivity`, id);
   }
 
   //Servicio para llamar todas las ACtividades en MongoDB
   allActivities(){
-      return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllActivities`);
+      return this.httpClient.get(`${getApiUrl()}/loadAllActivities`);
   }
 
   //Servicio para modificar datos de la Actividad en MongoDB 
   uploadActivity(actividad: ActividadI){
-      return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadActivity`, actividad);
+      return this.httpClient.post(`${getApiUrl()}/uploadActivity`, actividad);
   }
 
   //Servicio para modificar Secciones de la Actividad en MongoDB 
   uploadSectionsActivity(infoSections: any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadSectionsActivity`, infoSections);
+    return this.httpClient.post(`${getApiUrl()}/uploadSectionsActivity`, infoSections);
 }
 
   //Servicio para borrar la Actividad de MongoDB
   deleteActivity(actividad: ActividadI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteActivity`, actividad)
+    return this.httpClient.post(`${getApiUrl()}/deleteActivity`, actividad)
   }
 
   //Servicio para llamar todas las Competencias en Mongo
   allCompetencias() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllCompetencias`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllCompetencias`);
   }
 
   //Servicio para llamar todos los Docentes en Mongo
   allDocente() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllDocentes`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllDocentes`);
   }
 
   loadReviews(id_CREA){
-    return this.httpClient.get<Review[]>(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadCalificaciones/`+id_CREA)
+    return this.httpClient.get<Review[]>(`${getApiUrl()}/loadCalificaciones/`+id_CREA)
   }
 
   loadComments(id_CREA){
-    return this.httpClient.get<Comment[]>(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadComentarios/`+id_CREA)
+    return this.httpClient.get<Comment[]>(`${getApiUrl()}/loadComentarios/`+id_CREA)
   }
 
 }

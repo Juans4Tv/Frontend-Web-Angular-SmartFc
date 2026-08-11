@@ -5,6 +5,7 @@ import { tap } from 'rxjs/operators';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { contenidoREAI } from '../models/contenidoREA';
 import { ActividadI } from '../models/actividad';
+import { getApiUrl } from './api-config';
 
 
 @Injectable()
@@ -33,40 +34,40 @@ export class ContentREAService {
   //------------------------------------------------------------------------------------ ContenidoREA
   //Servicio para crear el contenido en MongoDB
   createContentREA(contenidoREA:contenidoREAI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createContentREA`, contenidoREA);
+    return this.httpClient.post(`${getApiUrl()}/createContentREA`, contenidoREA);
   }
 
   //Servicio para cambiar el estado de USO del contenido en Mongo
   uploadEstadoContentREA(data:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadEstadoContentREA`, data);
+    return this.httpClient.post(`${getApiUrl()}/uploadEstadoContentREA`, data);
   }
 
   //Servicio para cambiar la URL del contenido en Mongo
   uploadURLContentREA(data:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadURLContentREA`, data);
+    return this.httpClient.post(`${getApiUrl()}/uploadURLContentREA`, data);
   }
 
   //Servicio para subir el contenido al Repositorio ***
   uploadFile(formData){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/subir`, formData);
+    return this.httpClient.post(`${getApiUrl()}/subir`, formData);
   }
 
   //Buscar un Contenido
   loadContentREA(data:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadContentREA`, data);
+    return this.httpClient.post(`${getApiUrl()}/loadContentREA`, data);
   }
 
   //Servicio para llamar todos los contenidos en MongoDB
   allContent(){
-      return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllcontents`);
+      return this.httpClient.get(`${getApiUrl()}/loadAllcontents`);
   }
   newAllContents(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadContentREA`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadContentREA`);
   }
 
   //Servicio para borrar el contenido de MongoDB
   deleteContentREA(contenidoREA: contenidoREAI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteContentREA/`, contenidoREA)
+    return this.httpClient.post(`${getApiUrl()}/deleteContentREA/`, contenidoREA)
   }
 
 
@@ -74,26 +75,26 @@ export class ContentREAService {
 
   //Servicio para llamar todas las materias
   allSubject() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllSubjects`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllSubjects`);
   }
   newAllSubjects(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadSubjects`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadSubjects`);
   }
 
   //Servicio para llamar todos los grados
   allGrade() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllGrades`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllGrades`);
   }
   newAllGrades(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadGrades`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadGrades`);
   }
 
   //Servicio para llamar todos los tipos de Contenidos
   allType() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllTypes`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllTypes`);
   }
   newAllTypes(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadTypes`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadTypes`);
   }
 
 }

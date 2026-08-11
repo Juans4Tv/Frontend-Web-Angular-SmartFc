@@ -13,6 +13,7 @@ import { ActividadVisualizaI } from '../../models/actividadVisualizar';
 import { ActividadService } from '../../services/actividad.service';
 import { AuthDService } from '../../services/auth-d.service';
 import { NgForm } from '@angular/forms';
+import { getApiUrl } from '../../services/api-config';
 
 
 @Component({
@@ -249,7 +250,7 @@ export class BusquedaComponent implements OnInit {
   //Abrir nueva ventana con el contenido Buscado
   verContenido(contenidoREAhtml){
     const urlcut = contenidoREAhtml.urlrepositorio.substring(41);
-    const urlLoad = 'http://'+this.IPServer+':3000/repositorio/'+urlcut;
+    const urlLoad = `${getApiUrl()}/repositorio/${urlcut}`;
     //console.log('urlload', urlLoad);
     window.open(urlLoad, "_blank");
   }
@@ -257,7 +258,7 @@ export class BusquedaComponent implements OnInit {
   //Abrir nueva ventana con el Contenido de la actividad Buscada
   verContenidoActividad(){
     const urlcut = this.contenidoRes.content.urlrepositorio.substring(41);
-    const urlLoad = 'http://'+this.IPServer+':3000/repositorio/'+urlcut
+    const urlLoad = `${getApiUrl()}/repositorio/${urlcut}`
     //console.log('urlload', urlLoad, 'urlcut', urlcut, 'urlrepositorio', this.contenidoRes.content.urlrepositorio);
     window.open(urlLoad, "_blank");
   }
@@ -265,7 +266,7 @@ export class BusquedaComponent implements OnInit {
   //Abrir nueva ventana con el Taller de la actividad Buscada
   verTallerActividad(){
     const urlcut = this.tallerRes.content.urlrepositorio.substring(41);
-    const urlLoad = 'http://'+this.IPServer+':3000/repositorio/'+urlcut;
+    const urlLoad = `${getApiUrl()}/repositorio/${urlcut}`;
     //console.log('urlload', urlLoad);
     window.open(urlLoad, "_blank");
   }
@@ -273,7 +274,7 @@ export class BusquedaComponent implements OnInit {
   //Abrir nueva ventana con el Taller de la actividad Buscada
   verRetroTallerActividad(){
     const urlcut = this.retroTallerRes.content.urlrepositorio.substring(41);
-    const urlLoad = 'http://'+this.IPServer+':3000/repositorio/'+urlcut;
+    const urlLoad = `${getApiUrl()}/repositorio/${urlcut}`;
     //console.log('urlload', urlLoad);
     window.open(urlLoad, "_blank");
   }

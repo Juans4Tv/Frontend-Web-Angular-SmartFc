@@ -16,6 +16,7 @@ import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { EstuadianteI } from '../models/estudiante';
 import { isNullOrUndefined } from 'util';
+import { getApiUrl } from './api-config';
 
 @Injectable({
   providedIn: 'root'
@@ -52,17 +53,12 @@ export class AuthAdminService {
   Admin: AdminI[];
 
   IPServer:string;
-  IPGlobal:string;
 
   temp:any;
 
   constructor(private httpClient: HttpClient, private router: Router) {
     //this.localStorageService = sessionStorage;
     this.localStorageService = localStorage;
-    //this.currentSession = this.loadSessionData();
-    //this.IPServer = '192.168.31.186';
-    //this.IPServer = '192.168.1.53';
-    this.IPGlobal = '192.168.1.53';
 
     this.selectedMateriaActiva = new MateriaActivaI;
     this.selectedContenidoREA = new contenidoREAI;
@@ -88,14 +84,14 @@ export class AuthAdminService {
   }
 
   pruebaIP(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/prueba`);
+    return this.httpClient.get(`${getApiUrl()}/prueba`);
   }
   
   //====================================================================================  LOGIN
 
   //Servicio Verificacion de Login
   loginAdmin(login:any): Observable<JwtResponseI> {
-    return this.httpClient.post<JwtResponseI>(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loginAdmin`, 
+    return this.httpClient.post<JwtResponseI>(`${getApiUrl()}/loginAdmin`, 
     login).pipe(tap(
       (res:JwtResponseI) => {
         if(res){
@@ -162,17 +158,17 @@ export class AuthAdminService {
 
   //Crear Materia Activa del profesor
   createSubjectActive(materiaActiva:MateriaActivaI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createSubjectActive`, materiaActiva);
+    return this.httpClient.post(`${getApiUrl()}/createSubjectActive`, materiaActiva);
   }
 
   //Cragar Todas las Materias Activas
   loadAllSubjectActives(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllSubjectActives`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllSubjectActives`);
   }
 
   //Eliminar una Actividad Activa
   deleteSubjectActive(materiaActiva:MateriaActivaI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteSubjectActive`, materiaActiva);
+    return this.httpClient.post(`${getApiUrl()}/deleteSubjectActive`, materiaActiva);
   }
 
 
@@ -180,17 +176,17 @@ export class AuthAdminService {
 
   //Crear Materia Activa del profesor
   createMateria(materiaActiva:MateriaI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createSubject`, materiaActiva);
+    return this.httpClient.post(`${getApiUrl()}/createSubject`, materiaActiva);
   }
 
   //Cragar Todas las Materias Activas
   loadAllMaterias(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllSubjects`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllSubjects`);
   }
 
   //Eliminar una Actividad Activa
   deleteMateria(infoID:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteSubject`, infoID);
+    return this.httpClient.post(`${getApiUrl()}/deleteSubject`, infoID);
   }
 
 
@@ -198,37 +194,37 @@ export class AuthAdminService {
 
   //Servicio Crear Docente
   createDocente(docente:DocenteI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createDocente`, docente);
+    return this.httpClient.post(`${getApiUrl()}/createDocente`, docente);
   }
 
   //Buscar un Docente
   loadDocente(infoID:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadDocente`, infoID);
+    return this.httpClient.post(`${getApiUrl()}/loadDocente`, infoID);
   }
 
   //Cragar Todos los docentes
   loadAllDocentes(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllDocentes`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllDocentes`);
   }
 
   //Eliminar un Docente
   deleteDocente(InfoID:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteDocente`, InfoID);
+    return this.httpClient.post(`${getApiUrl()}/deleteDocente`, InfoID);
   }
 
   //Modificar datos Login del Docente en MongoDB 
   uploadInfoLoginDocente(info:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadInfoLoginDocente`, info);
+    return this.httpClient.post(`${getApiUrl()}/uploadInfoLoginDocente`, info);
   }
 
   //Modificar datos Presonales del Docente en MongoDB 
   uploadInfoPersonalDocente(info:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadInfoPersonalDocente`, info);
+    return this.httpClient.post(`${getApiUrl()}/uploadInfoPersonalDocente`, info);
   }
 
   //Modificar Docente en MongoDB 
   uploadDocente(info:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadDocente`, info);
+    return this.httpClient.post(`${getApiUrl()}/uploadDocente`, info);
   }
 
 
@@ -236,27 +232,27 @@ export class AuthAdminService {
 
   //Servicio Crear Estudiante
   createEstudiante(estudiante:EstuadianteI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createEstudiante`, estudiante);
+    return this.httpClient.post(`${getApiUrl()}/createEstudiante`, estudiante);
   }
 
   //Buscar un Estudiante
   loadEstudiante(info:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadEstudiante`, info);
+    return this.httpClient.post(`${getApiUrl()}/loadEstudiante`, info);
   }
 
   //Cargar Todos los Estudiantes
   loadAllEstudiantes(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllEstudiantes`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllEstudiantes`);
   }
 
   //Eliminar un Estudiante
   deleteEstudiante(infoID:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteEstudiante`, infoID);
+    return this.httpClient.post(`${getApiUrl()}/deleteEstudiante`, infoID);
   }
 
   //Modificar Estudiante en MongoDB 
   uploadEstudiante(info:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadEstudiante`, info);
+    return this.httpClient.post(`${getApiUrl()}/uploadEstudiante`, info);
   }
 
 
@@ -264,35 +260,35 @@ export class AuthAdminService {
 
   //Servicio para crear el contenido en MongoDB
   createContentREA(contenidoREA:contenidoREAI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createContentREA`, contenidoREA);
+    return this.httpClient.post(`${getApiUrl()}/createContentREA`, contenidoREA);
   }
 
   //Servicio para cambiar el estado de USO del contenido en Mongo
   uploadEstadoContentREA(data:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadEstadoContentREA`, data);
+    return this.httpClient.post(`${getApiUrl()}/uploadEstadoContentREA`, data);
   }
 
   //Servicio para subir el contenido al Repositorio ***
   uploadFile(formData){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/subir`, formData);
+    return this.httpClient.post(`${getApiUrl()}/subir`, formData);
   }
 
   //Buscar un Contenido
   loadContentREA(data:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadContentREA`, data);
+    return this.httpClient.post(`${getApiUrl()}/loadContentREA`, data);
   }
 
   //Servicio para llamar todos los contenidos en MongoDB
   allContent(){
-      return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllcontents`);
+      return this.httpClient.get(`${getApiUrl()}/loadAllcontents`);
   }
   newAllContents(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadContentREA`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadContentREA`);
   }
 
   //Servicio para borrar el contenido de MongoDB
   deleteContentREA(contenidoREA: contenidoREAI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteContentREA/`, contenidoREA)
+    return this.httpClient.post(`${getApiUrl()}/deleteContentREA/`, contenidoREA)
   }
 
 
@@ -300,22 +296,22 @@ export class AuthAdminService {
 
   //Servicio para crear la Actividad en MongoDB
   createActivity(actividad:ActividadI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createActivity`, actividad);
+    return this.httpClient.post(`${getApiUrl()}/createActivity`, actividad);
   }
 
   //Servicio para llamar todas las ACtividades en MongoDB
   allActivities(){
-      return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllActivities`);
+      return this.httpClient.get(`${getApiUrl()}/loadAllActivities`);
   }
 
   //Servicio para modificar datos de la Actividad en MongoDB 
   uploadActivity(actividad: ActividadI){
-      return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadActivity`, actividad);
+      return this.httpClient.post(`${getApiUrl()}/uploadActivity`, actividad);
   }
 
   //Servicio para borrar la Actividad de MongoDB
   deleteActivity(actividad: ActividadI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteActivity`, actividad)
+    return this.httpClient.post(`${getApiUrl()}/deleteActivity`, actividad)
   }
 
 
@@ -323,17 +319,17 @@ export class AuthAdminService {
 
   //Servicio para crear la Competencia en MongoDB
   createCompetencia(competencia:CompetenciaI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createCompetencia`, competencia);
+    return this.httpClient.post(`${getApiUrl()}/createCompetencia`, competencia);
   }
 
   //Servicio para llamar todas las Competencias en Mongo
   allCompetencias() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllCompetencias`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllCompetencias`);
   }
 
   //Servicio para borrar la Competencia de MongoDB
   deleteCompetencia(info: any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteCompetencia`, info)
+    return this.httpClient.post(`${getApiUrl()}/deleteCompetencia`, info)
   }
 
 
@@ -341,17 +337,17 @@ export class AuthAdminService {
 
   //Servicio para crear la AreaMateria en MongoDB
   createAreaSubject(areaMateria:AreaMateriaI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createAreaSubject`, areaMateria);
+    return this.httpClient.post(`${getApiUrl()}/createAreaSubject`, areaMateria);
   }
 
   //Servicio para llamar todas las AreaMaterias en Mongo
   loadAllAreaSubjects() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllAreaSubjects`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllAreaSubjects`);
   }
 
   //Servicio para borrar la AreaMateria de MongoDB
   deleteAreaSubject(info: any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteAreaSubject`, info)
+    return this.httpClient.post(`${getApiUrl()}/deleteAreaSubject`, info)
   }
 
 
@@ -359,22 +355,22 @@ export class AuthAdminService {
 
   //Servicio para crear colegio
   createColegio(newColegio:ColegioI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createSchool`, newColegio);
+    return this.httpClient.post(`${getApiUrl()}/createSchool`, newColegio);
   }
 
   //Servicio para obtener todos los colegio
   loadAllColegios(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllSchools`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllSchools`);
   }
 
   //Servicio para obtener la informacion de un colegio
   loadColegio(infoColegio:any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadSchool`, infoColegio);
+    return this.httpClient.post(`${getApiUrl()}/loadSchool`, infoColegio);
   }
 
   //Servicio para modificar datos del colegio en MongoDB 
   uploadSchool(infoColegio: any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadSchool`, infoColegio);
+    return this.httpClient.post(`${getApiUrl()}/uploadSchool`, infoColegio);
   }
 
 
@@ -382,20 +378,20 @@ export class AuthAdminService {
 
   //Servicio para crear un grado en Mongo 
   createGrade(grado:GradoI){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/createGrade`, grado);
+    return this.httpClient.post(`${getApiUrl()}/createGrade`, grado);
   }
   
   //Servicio para llamar todos los grados
   allGrade() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllGrades`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllGrades`);
   }
   newAllGrades(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadGrades`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadGrades`);
   }
 
   //Servicio para modificar datos del colegio en MongoDB 
   deleteGrade(infoID: any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/deleteGrade`, infoID);
+    return this.httpClient.post(`${getApiUrl()}/deleteGrade`, infoID);
   }
 
 
@@ -403,22 +399,22 @@ export class AuthAdminService {
 
   //Servicio para llamar todas las materias
   allSubject() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllSubjects`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllSubjects`);
   }
   newAllSubjects(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadSubjects`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadSubjects`);
   }
 
   //Servicio para llamar todos los tipos de Contenidos
   allType() {
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/loadAllTypes`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllTypes`);
   }
   newAllTypes(){
-    return this.httpClient.get(`http://${this.localStorageService.getItem("IPSERVER")}:3000/newLoadTypes`);
+    return this.httpClient.get(`${getApiUrl()}/newLoadTypes`);
   }
 
   //Servicio para cambiar contraseña de Administrador en MongoDB 
   uploadInfoLoginAdmin(infoC: any){
-    return this.httpClient.post(`http://${this.localStorageService.getItem("IPSERVER")}:3000/uploadInfoLoginAdmin`, infoC);
+    return this.httpClient.post(`${getApiUrl()}/uploadInfoLoginAdmin`, infoC);
   }
 }
