@@ -208,7 +208,6 @@ export class MetricasComponent implements OnInit {
   }
   cards: { titulo: string; descripcion: string, color: string }[] = [];
   getcardsInfo(): void {
-    console.log("se cargo las cards");
     this.cards = [{ titulo: this.metricaVisualizarToSave.inicio, descripcion: "¿Inició la Actividad?", color: this.metricaVisualizarToSave.inicio.toUpperCase() === "SI" ? 'bg-success' : 'bg-warning' }
       , { titulo: this.metricaVisualizarToSave.contenido, descripcion: "¿Vio el Contenido?", color: this.metricaVisualizarToSave.contenido.toUpperCase() === "SI" ? 'bg-success' : 'bg-warning' }
       , { titulo: this.metricaVisualizarToSave.count_contenido.toString(), descripcion: "# Visualizaciones", color: this.metricaVisualizarToSave.count_contenido === 0 ? 'bg-warning' : 'bg-success' }
@@ -308,7 +307,6 @@ export class MetricasComponent implements OnInit {
     this.ActividadService.selectedActividad = actividad;
     this.saveDataActivity(actividad);
     this.metricasActividad = new MetricaActividadI;
-    console.log(this.ActividadService.selectedActividad);
     this.metricas = new Array;
     this.metricasVisualizar = new Array;
 
@@ -374,17 +372,12 @@ export class MetricasComponent implements OnInit {
 
                 if (this.eventos[n].answers) {
                   const keys = Object.keys(this.eventos[n].answers);
-                  console.log('keys ', this.eventos[n].answers);
                   keys.forEach((key) => {
                     try {
                       const value = this.eventos[n].answers[key];
                       const objeto = JSON.parse(value);
                       const array = Object.entries(objeto).map(([key, value]) => ({ clave: key, valor: value }));
-                      console.log('array s 253  ', array);
-                      console.log('dataquestion dd ', this.actividadToSave.questions);
-                      console.log('dataquestion ', this.actividadToSave.questions[0].correct);
                       for (let i = 0; i < array.length; i++) {
-                        console.log('entro al for ');
                         if (array[i].valor === this.actividadToSave.questions[i].correct) {
                           this.notaEA1 = this.notaEA1 + 5;
                         }
@@ -397,7 +390,6 @@ export class MetricasComponent implements OnInit {
                     }
                   });
                 }
-                console.log('this.notaEA1 ', this.notaEA1);
 
                 /* if (this.eventos[n].check_Ea1 == this.actividadToSave.ECA1) {
                    this.notaEA1 = 5;
@@ -413,7 +405,6 @@ export class MetricasComponent implements OnInit {
                 var cantPreguntas = this.actividadToSave.questions.length;
                 var nota_evaluacionTemp = parseFloat(((this.notaEA1) / cantPreguntas).toFixed(2));
                 var nota_finalTemp = parseFloat(((nota_quizTemp + nota_evaluacionTemp) / 2).toFixed(2));
-                console.log('nota evaluacion ', nota_evaluacionTemp);
                 this.contNotaQuiz = this.contNotaQuiz + nota_quizTemp;
                 this.contNotaEvaluacion = this.contNotaEvaluacion + nota_evaluacionTemp;
                 this.contNotaFinal = this.contNotaFinal + nota_finalTemp;
@@ -443,7 +434,6 @@ export class MetricasComponent implements OnInit {
           this.metricasActividad.quiz = this.contQuiz;
           this.metricasActividad.taller = this.contTaller;
           this.metricasActividad.evaluacion = this.contEvaluacion;
-          console.log([this.contContenido, this.contQuiz, this.contTaller, this.contEvaluacion]);
           this.actionChartData = [
             { data: [this.contContenido, this.contQuiz, this.contTaller, this.contEvaluacion], label: "" },
 

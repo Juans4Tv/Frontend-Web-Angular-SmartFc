@@ -9,7 +9,6 @@ import { ColegioI } from '../models/colegio';
 import { DudaI } from '../models/duda';
 import { EstuadianteI } from '../models/estudiante';
 import { Router } from '@angular/router';
-import { isNullOrUndefined } from 'util';
 import { getApiUrl } from './api-config';
 
 
@@ -170,7 +169,7 @@ export class AuthDService {
   getIdDocente(): number {
     var id_docenteAuthString = this.localStorageService.getItem("ID_DOCENTE");
     //console.log('prueba',id_docenteAuthString);
-    if(!isNullOrUndefined(id_docenteAuthString)){
+    if(id_docenteAuthString !== null && id_docenteAuthString !== undefined){
       return parseInt(id_docenteAuthString);
     } else {
       return null;

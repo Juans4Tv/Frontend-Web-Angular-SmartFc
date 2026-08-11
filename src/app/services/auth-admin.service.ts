@@ -15,7 +15,6 @@ import { AdminI } from '../models/admin';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { EstuadianteI } from '../models/estudiante';
-import { isNullOrUndefined } from 'util';
 import { getApiUrl } from './api-config';
 
 @Injectable({
@@ -136,7 +135,7 @@ export class AuthAdminService {
 
   getIdAdmin(): number {
     var id_adminAuthString = this.localStorageService.getItem("ID_ADMIN");
-    if(!isNullOrUndefined(id_adminAuthString)){
+    if(id_adminAuthString !== null && id_adminAuthString !== undefined){
       //console.log('prueba',id_adminAuthString);
       return parseInt(id_adminAuthString);
     } else {

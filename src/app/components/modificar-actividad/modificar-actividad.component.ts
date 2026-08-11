@@ -14,7 +14,6 @@ import { ActividadService } from '../../services/actividad.service';
 import { AuthDService } from '../../services/auth-d.service';
 import { NgForm } from '@angular/forms';
 import { MateriaActivaI } from '../../models/materiaActiva';
-import { ValueConverter } from '@angular/compiler/src/render3/view/template';
 
 @Component({
   selector: 'app-modificar-actividad',
@@ -389,7 +388,6 @@ export class ModificarActividadComponent implements OnInit {
 
         this.ActividadService.uploadActivity(this.actividadToSave).subscribe(res => {
           //window.location.reload();
-          console.log('prueba', this.actividadToSave);
           //console.log(res);
           if (this.verificationSaveContent == true) {
             const contenidoREAViejoInfo = {
@@ -600,7 +598,6 @@ export class ModificarActividadComponent implements OnInit {
                   });
                 } else {
                   // Si this.retroTallerRes no está definido o no tiene 'content', puedes manejarlo de acuerdo a tus necesidades
-                  console.log('No se puede actualizar retroTallerNuevoInfo porque retroTallerRes es indefinido o no tiene "content".');
                 }
               } else {
                 // Verifica si this.retroTallerRes está definido y si tiene la propiedad 'content'
@@ -616,7 +613,6 @@ export class ModificarActividadComponent implements OnInit {
                   });
                 } else {
                   // Si this.retroTallerRes no está definido o no tiene 'content', puedes manejarlo de acuerdo a tus necesidades
-                  console.log('No se puede actualizar retroTallerViejoInfo porque retroTallerRes es indefinido o no tiene "content".');
                 }
               }
             
@@ -725,7 +721,6 @@ export class ModificarActividadComponent implements OnInit {
           //this.router.navigateByUrl('/inicioProfesores')
           //console.log('res',res);
           this.temp2 = res;
-          console.log("123", this.temp2);
 
           if (this.temp2.Estado == "Error Crear Contenido") {
             this.correcto = false;
@@ -841,14 +836,11 @@ export class ModificarActividadComponent implements OnInit {
         }
   
         this.getQuetions();
-        console.log(this.questionList);
         document.getElementById("closeModal").click();
         this.clickorigin = false;
       } else {
-        console.log("");
       }
     } else {
-      console.log("El formulario no es válido.");
     }
   }
 
@@ -914,14 +906,12 @@ export class ModificarActividadComponent implements OnInit {
       'Opciones'
     ];
     this.ActividadService.selectedActividad = actividad;
-    console.log(actividad);
     this.saveDataActivity(actividad);
     this.questionList=actividad.questions;
     //console.log(actividad.questions);
     this.materiaSelectedAM = this.actividadToSave.id_materia;
     this.gradoSelecteAM = this.actividadToSave.id_grado;
     this.miMateriaSelectedA = this.actividadToSave.id_materiaActiva;
-    console.log("Materia: ", this.materiaSelectedAM);
     
     //console.log(this.materiaSelectedAM, this.gradoSelecteAM);
     //console.log(this.ContentREAService.contenidosREA);
@@ -1057,23 +1047,19 @@ export class ModificarActividadComponent implements OnInit {
     if(this.actividadToSave2.evaluacion == 1){
       this.evaluacionActivado = true;
       this.evaluacionDesactivado = false;
-      console.log('entro eva al 1');
     }
     else{
       this.evaluacionActivado = false;
       this.evaluacionDesactivado = true;
-      console.log('entro eva al 0');
     }
 
     if(this.actividadToSave2.retroalimentacion == 1){
       this.retroalimentacionActivado = true;
       this.retroalimentacionDesactivado = false;
-      console.log('entro retro al 1');
     }
     else{
       this.retroalimentacionActivado = false;
       this.retroalimentacionDesactivado = true;
-      console.log('entro retro al 0');
     }
     //console.log(this.tallerActivado,this.tallerDesactivado,this.evaluacionActivado,this.evaluacionDesactivado);
   }

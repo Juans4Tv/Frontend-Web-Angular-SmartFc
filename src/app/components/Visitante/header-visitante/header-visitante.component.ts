@@ -14,7 +14,6 @@ export class HeaderVisitanteComponent implements OnInit {
   }
 
   salirBusquedaVisitante(){
-    console.log('logout Visitante');
     this.router.navigateByUrl('/login');
   }
 

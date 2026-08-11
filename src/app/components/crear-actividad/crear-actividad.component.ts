@@ -241,7 +241,6 @@ export class CrearActividadComponent implements OnInit {
       this.ActividadService.allActivities().subscribe(res => {
         //console.log(res);
         this.ActividadService.actividades = res as ActividadI[];
-        console.log('Actividades', this.ActividadService.actividades);
 
         //Crear Cont
         if (this.ActividadService.actividades.length == 0) {
@@ -337,8 +336,6 @@ export class CrearActividadComponent implements OnInit {
           this.urlretroOpt = "no";
         }
 
-        console.log("prueba:", form.value.nombre_actividad);
-
         const newActividad:ActividadI = {
           //id_CREA: Math.floor((Math.random() * 100) + 1),
           id_actividad: this.newID,
@@ -408,7 +405,6 @@ export class CrearActividadComponent implements OnInit {
           // El campo de evaluación está vacío, muestra la alerta
           this.mostrarAlertaEvaluacion = false;
           this.ActividadService.createActivity(newActividad).subscribe(res => {
-            console.log('res',res);
             this.temp2 = res;
   
             if (this.temp2.Estado == "Error Crear Actividad") {
@@ -434,15 +430,12 @@ export class CrearActividadComponent implements OnInit {
             
                 // Actualizamos retrotallerInfo solo si se cumplen las condiciones
                 this.ContentREAService.uploadEstadoContentREA(retrotallerInfo).subscribe(res => {
-                  console.log(res);
                 });
               }
             
               // Actualizamos contenidoREAInfo y tallerInfo
               this.ContentREAService.uploadEstadoContentREA(contenidoREAInfo).subscribe(res => {
-                console.log(res);
                 this.ContentREAService.uploadEstadoContentREA(tallerInfo).subscribe(res => {
-                  console.log(res);
                   this.correcto = true;
                   this.error = false;
                   this.subiendo = false;
@@ -549,7 +542,6 @@ export class CrearActividadComponent implements OnInit {
           //this.router.navigateByUrl('/inicioProfesores')
           //console.log('res',res);
           this.temp2 = res;
-          console.log("123", this.temp2);
 
           if (this.temp2.Estado == "Error Crear Contenido") {
             this.correcto = false;
@@ -660,14 +652,11 @@ export class CrearActividadComponent implements OnInit {
         }
   
         this.getQuetions();
-        console.log(this.questionList);
         document.getElementById("closeModal").click();
         this.clickorigin = false;
       } else {
-        console.log("");
       }
     } else {
-      console.log("El formulario no es válido.");
     }
   }
 

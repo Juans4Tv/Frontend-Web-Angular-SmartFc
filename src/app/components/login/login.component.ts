@@ -30,7 +30,6 @@ export class LoginComponent implements OnInit {
 
     this.IPServer = this.AuthAdminService.loadIPServer();
     this.temp = this.AuthAdminService.loadIPServer();
-    console.log('IPServer Actual',this.temp);
     this.comprobarConeccion();
   }
 
@@ -123,7 +122,6 @@ export class LoginComponent implements OnInit {
   }
 
   downloadApp(){
-    console.log('Descargando');
     const urlLoad = 'assets/SmartFC-App.apk';
     window.open(urlLoad, "_blank");
   }

@@ -155,7 +155,6 @@ export class GestionarUsuariosAdminComponent implements OnInit {
         contrasena: form.value.contrasena,
         correo_electronico: form.value.correo_electronico
       }
-      console.log();
   
       this.AuthAdminService.uploadEstudiante(infoEstudiante).subscribe(res => {
         //console.log(res);
