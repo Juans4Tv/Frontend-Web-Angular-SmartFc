@@ -40,8 +40,8 @@ const app_routes: Routes = [
     { path: 'busquedaVisitante', component: BusquedaVisitanteComponent },
     { path: 'dudas', component: DudasComponent },
     { path: 'metricas', component: MetricasComponent },
-    { path: '**', pathMatch: 'full', redirectTo: 'login'},
-    { path: '', pathMatch: 'full', redirectTo: 'login'}
+    { path: '', pathMatch: 'full', redirectTo: 'login' },
+    { path: '**', redirectTo: 'login' }
 ];
 
 export const app_routing = RouterModule.forRoot(app_routes, {useHash:true});

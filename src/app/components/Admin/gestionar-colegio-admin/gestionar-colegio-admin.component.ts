@@ -254,20 +254,21 @@ export class GestionarColegioAdminComponent implements OnInit {
       this.newID = parseInt(idGlobal);
 
       // Imagen
+      const serverURL = `http://${localStorage.getItem("IPSERVER")}:3000`;
       if(form.value.id_areaMateria == 0 || form.value.id_areaMateria > 4){
-        this.urlTemp = "http://localhost:3000/public/repositorio/materiaPorDefecto.jpg"
+        this.urlTemp = `${serverURL}/public/repositorio/materiaPorDefecto.jpg`
       }
       if(form.value.id_areaMateria == 1){
-        this.urlTemp = "http://localhost:3000/public/repositorio/lenguajeImagen.jpg"
+        this.urlTemp = `${serverURL}/public/repositorio/lenguajeImagen.jpg`
       }
       if(form.value.id_areaMateria == 2){
-        this.urlTemp = "http://localhost:3000/public/repositorio/matematicasImagen.jpg"
+        this.urlTemp = `${serverURL}/public/repositorio/matematicasImagen.jpg`
       }
       if(form.value.id_areaMateria == 3){
-        this.urlTemp = "http://localhost:3000/public/repositorio/cienciasSocialesImagen.jpg"
+        this.urlTemp = `${serverURL}/public/repositorio/cienciasSocialesImagen.jpg`
       }
       if(form.value.id_areaMateria == 4){
-        this.urlTemp = "http://localhost:3000/public/repositorio/cienciasNaturalesImagen.jpg"
+        this.urlTemp = `${serverURL}/public/repositorio/cienciasNaturalesImagen.jpg`
       }
 
       const newMateria = {

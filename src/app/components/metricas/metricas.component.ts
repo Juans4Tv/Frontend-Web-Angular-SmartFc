@@ -342,7 +342,7 @@ export class MetricasComponent implements OnInit {
 
                 //Consultar si el estudiante hizo la evaluacion
                 //if (this.eventos[n].answers && 0 < this.eventos[n].answers) {
-                if (this.eventos[n].answers && 0 < 2) {
+                if (this.eventos[n].answers && Object.keys(this.eventos[n].answers).length > 0) {
                   check_evaluacionTemp = 1;
                 }
                 else {
@@ -354,7 +354,7 @@ export class MetricasComponent implements OnInit {
                 this.contContenido = this.contContenido + this.eventos[n].check_video;
                 this.contQuiz = this.contQuiz + this.eventos[n].check_answer;
                 this.contTaller = this.contTaller + this.eventos[n].check_download;
-                if (this.eventos[n].answers && 0 < 2) {
+                if (this.eventos[n].answers && Object.keys(this.eventos[n].answers).length > 0) {
                   //if (this.eventos[n].answers && 0 < this.eventos[n].answers) {
                   this.contEvaluacion = this.contEvaluacion + 1;
                 }
@@ -372,25 +372,31 @@ export class MetricasComponent implements OnInit {
                   this.notaA3 = 5;
                 }
 
-                const keys = Object.keys(this.eventos[n].answers);
-                console.log('keys ', this.eventos[n].answers);
-                keys.forEach((key) => {
-                  const value = this.eventos[n].answers[key];
-                  const objeto = JSON.parse(value);
-                  const array = Object.entries(objeto).map(([key, value]) => ({ clave: key, valor: value }));
-                  console.log('array s 253  ', array);
-                  console.log('dataquestion dd ', this.actividadToSave.questions);
-                  console.log('dataquestion ', this.actividadToSave.questions[0].correct);
-                  for (let i = 0; i < array.length; i++) {
-                    console.log('entro al for ');
-                    if (array[i].valor === this.actividadToSave.questions[i].correct) {
-                      this.notaEA1 = this.notaEA1 + 5;
+                if (this.eventos[n].answers) {
+                  const keys = Object.keys(this.eventos[n].answers);
+                  console.log('keys ', this.eventos[n].answers);
+                  keys.forEach((key) => {
+                    try {
+                      const value = this.eventos[n].answers[key];
+                      const objeto = JSON.parse(value);
+                      const array = Object.entries(objeto).map(([key, value]) => ({ clave: key, valor: value }));
+                      console.log('array s 253  ', array);
+                      console.log('dataquestion dd ', this.actividadToSave.questions);
+                      console.log('dataquestion ', this.actividadToSave.questions[0].correct);
+                      for (let i = 0; i < array.length; i++) {
+                        console.log('entro al for ');
+                        if (array[i].valor === this.actividadToSave.questions[i].correct) {
+                          this.notaEA1 = this.notaEA1 + 5;
+                        }
+                        else {
+                          this.notaEA1 = this.notaEA1 + 0;
+                        }
+                      }
+                    } catch (error) {
+                      console.error('Error al procesar respuesta de evaluacion:', error);
                     }
-                    else {
-                      this.notaEA1 = this.notaEA1 + 0;
-                    }
-                  }
-                });
+                  });
+                }
                 console.log('this.notaEA1 ', this.notaEA1);
 
                 /* if (this.eventos[n].check_Ea1 == this.actividadToSave.ECA1) {
