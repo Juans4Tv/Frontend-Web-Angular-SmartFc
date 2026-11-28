@@ -67,6 +67,8 @@ import { FilterTallerPipe } from './pipes/filter-taller.pipe';
 import { FilterRetroTallerPipe } from './pipes/filter-retrotaller.pipe';
 import { CalificacionComponent } from "./components/index.paginas";
 import { ComentariosComponent } from './components/comentarios/comentarios.component';
+import { TraductorComponent } from './components/index.paginas';
+import { TraductorAdminComponent } from './components/index.paginas';
 import { ChartsModule, ThemeService } from 'ng2-charts';
 import { NgCircleProgressModule } from 'ng-circle-progress';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -112,7 +114,9 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     FilterTallerPipe,
     FilterRetroTallerPipe,
     CalificacionComponent,
-    ComentariosComponent
+    ComentariosComponent,
+    TraductorComponent,
+    TraductorAdminComponent
   ],
   imports: [
     BrowserModule,

@@ -15,7 +15,7 @@ import { AdminI } from '../models/admin';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { EstuadianteI } from '../models/estudiante';
-import { getApiUrl } from './api-config';
+import { getApiUrl, getServerIP } from './api-config';
 
 @Injectable({
   providedIn: 'root'
@@ -73,13 +73,8 @@ export class AuthAdminService {
 
   //====================================================================================  IPSERVER
 
-  saveIPServer(ipServer:string){
-    this.localStorageService.setItem("IPSERVER", ipServer);
-  }
-
   loadIPServer(): string {
-    var IPServer = this.localStorageService.getItem("IPSERVER");
-    return IPServer; 
+    return getServerIP();
   }
 
   pruebaIP(){

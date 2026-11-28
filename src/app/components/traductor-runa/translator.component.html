@@ -1,0 +1,302 @@
+<div class="translator-wrapper">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-row">
+
+        <div class="logo-container">
+          <button class="btn-smartfc" routerLink="/inicioProfesores"> ← Volver a Smart FC</button>
+          <img src="assets/traductor/logo.png" alt="Runa Shimi" class="logo" />
+          <div class="text-container">
+            <h1 class="title">Runa Shimi</h1>
+            <p class="subtitle" *ngIf="!isMobile">Traductor Yanakuna</p>
+          </div>
+        </div>
+
+        <nav class="desktop-menu" *ngIf="!isMobile">
+          
+          <button class="link-button" (click)="handleNavigate('principal')">Principal</button>
+          <button class="link-button" (click)="handleNavigate('traductor')">Traductor</button>
+          <button class="link-button" (click)="handleNavigate('diccionario')">Diccionario</button>
+          <button class="link-button" (click)="handleNavigate('acerca')">Acerca de</button>
+        </nav>
+
+        <button class="mobile-button" *ngIf="isMobile" (click)="toggleMobileMenu()">
+          <span *ngIf="!mobileMenuOpen">☰</span>
+          <span *ngIf="mobileMenuOpen">✕</span>
+        </button>
+      </div>
+
+      <nav class="mobile-menu" *ngIf="isMobile && mobileMenuOpen">
+        <button class="btn-smartfc" routerLink="/inicioProfesores"> ← Volver a Smart FC</button>
+        <button class="mobile-link-button" (click)="goToSection('principal')">
+          <span class="mobile-link-text">Principal</span>
+        </button>
+        <button class="mobile-link-button" (click)="goToSection('traductor')">
+          <span class="mobile-link-text">Traductor</span>
+        </button>
+        <button class="mobile-link-button" (click)="goToSection('diccionario')">
+          <span class="mobile-link-text">Diccionario</span>
+        </button>
+        <button class="mobile-link-button" (click)="goToSection('acerca')">
+          <span class="mobile-link-text">Acerca de</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- PRINCIPAL -->
+    <section id="principal" class="section">
+      <div class="principal-container">
+        <div class="principal-left">
+          <div class="badge">Conectando culturas 🌿</div>
+          <h1 class="principal-title">Traductor de<br />Runa Shimi</h1>
+          <p class="principal-description">
+            Descubre y aprende la lengua ancestral de los Yanakunas. Una herramienta moderna para preservar y compartir nuestra rica herencia cultural.
+          </p>
+          <div class="features">
+            <span>● Fácil de usar</span>
+            <span>● Culturalmente enfocado</span>
+          </div>
+        </div>
+
+        <div class="principal-right">
+          <img src="assets/traductor/indigena.png" alt="Runa Shimi" class="indigena-img" />
+          <div class="floating-card">
+            <div class="card-label">Traducción</div>
+            <div class="card-text">Yupaychani 🌿</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADUCTOR -->
+    <section id="traductor" class="section traductor-section">
+      <div class="main-white-box">
+        <div class="header-text">
+          <h1 class="traductor-title">Traductor De Runa Shimi</h1>
+          <p class="traductor-subtitle">Conecta con las raíces ancestrales a través de la lengua Runa Shimi.</p>
+        </div>
+
+        <div class="card-transparent">
+
+          <!-- MOBILE VIEW -->
+          <ng-container *ngIf="isMobileLg; else desktopView">
+            <div class="textarea-wrapper">
+              <div class="lang-label">{{ isEspanolToRuna ? 'ESPAÑOL' : 'RUNA SHIMI' }}</div>
+              <textarea
+                class="textarea"
+                [placeholder]="isEspanolToRuna ? 'Escribe aquí en español...' : 'Escribe aquí en runa shimi...'"
+                [(ngModel)]="text"
+                maxlength="300"
+              ></textarea>
+              <div class="footer-row">
+                <span>{{ text.length }}/300</span>
+              </div>
+            </div>
+
+            <div class="swap-circle" (click)="handleSwapLanguages()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16l-4-4 4-4"/><path d="M3 12h18"/><path d="M17 8l4 4-4 4"/>
+              </svg>
+            </div>
+
+            <div class="textarea-wrapper">
+              <div class="lang-label">{{ isEspanolToRuna ? 'RUNA SHIMI' : 'ESPAÑOL' }}</div>
+              <textarea
+                class="textarea"
+                placeholder="La traducción aparecerá aquí..."
+                [value]="translatedText"
+                readonly
+              ></textarea>
+              <div class="footer-row">
+                <span></span>
+                <svg (click)="handleCopy(-1, translatedText)" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- DESKTOP VIEW -->
+          <ng-template #desktopView>
+            <div class="pc-header-grid">
+              <div class="lang-label">{{ isEspanolToRuna ? 'ESPAÑOL' : 'RUNA SHIMI' }}</div>
+              <div class="swap-circle" (click)="handleSwapLanguages()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 16l-4-4 4-4"/><path d="M3 12h18"/><path d="M17 8l4 4-4 4"/>
+                </svg>
+              </div>
+              <div class="lang-label">{{ isEspanolToRuna ? 'RUNA SHIMI' : 'ESPAÑOL' }}</div>
+            </div>
+
+            <div class="pc-inputs-grid">
+              <div class="textarea-wrapper">
+                <textarea
+                  class="textarea"
+                  [placeholder]="isEspanolToRuna ? 'Escribe aquí en español...' : 'Escribe aquí en runa shimi...'"
+                  [(ngModel)]="text"
+                  maxlength="300"
+                ></textarea>
+                <div class="footer-row">
+                  <span>{{ text.length }}/300</span>
+                </div>
+              </div>
+
+              <div class="textarea-wrapper">
+                <textarea
+                  class="textarea"
+                  placeholder="La traducción aparecerá aquí..."
+                  [value]="translatedText"
+                  readonly
+                ></textarea>
+                <div class="footer-row">
+                  <span></span>
+                  <svg (click)="handleCopy(-1, translatedText)" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+          <button
+            class="btn-translate"
+            [style.opacity]="loading ? 0.7 : 1"
+            (click)="handleTranslate()"
+            [disabled]="loading"
+          >
+            {{ loading ? 'Traduciendo...' : 'Traducir' }}
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [class.spin]="loading">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+
+          <p class="error-message" *ngIf="error">{{ error }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DICCIONARIO -->
+    <section id="diccionario" class="section diccionario-section">
+      <div class="diccionario-container">
+        <h1 class="diccionario-title">Diccionario Runa Shimi 📖</h1>
+
+        <div class="search-container">
+          <div class="search-box-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              class="search-input"
+              placeholder="Buscar palabra..."
+              [value]="searchTerm"
+              (input)="onSearchChange($any($event.target).value)"
+            />
+          </div>
+          <button class="btn-buscar">Buscar</button>
+        </div>
+
+        <div class="alphabet">
+          <div class="letter-container" *ngFor="let l of alfabet">
+            <span
+              class="letter"
+              [class.letter-active]="letraSeleccionada === l"
+              (click)="toggleLetra(l)"
+            >{{ l }}</span>
+            <div class="tooltip" *ngIf="letraSeleccionada === l && reglasLetras[l]">
+              <div *ngFor="let linea of reglasLetras[l].split('\n')">{{ linea }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diccionario-grid">
+          <div class="diccionario-card" *ngFor="let p of itemsActuales; let i = index">
+            <div class="card-decoration" [style.background-color]="p.color">
+              <svg viewBox="0 0 100 20" preserveAspectRatio="none" class="wave-svg">
+                <path d="M0,10 C15,0 35,20 50,10 C65,0 85,20 100,10 V0 H0 Z" fill="white" />
+              </svg>
+            </div>
+            <div class="content-row">
+              <div>
+                <div class="word-row">
+                  <h2 class="runa-word">{{ p.target }}</h2>
+                  <span class="esp-word">{{ p.source }}</span>
+                </div>
+                <p class="tipo-label">({{ p.type }})</p>
+              </div>
+              <div class="copy-btn" (click)="handleCopy(p._id, p.target)" title="Copiar palabra">
+                <svg *ngIf="copiedId !== p._id" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg *ngIf="copiedId === p._id" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A994E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pagination-container">
+          <button
+            class="page-button"
+            (click)="irAnterior()"
+            [disabled]="paginaActual === 1"
+            [style.opacity]="paginaActual === 1 ? 0.5 : 1"
+          >‹</button>
+          <span class="page-info">{{ paginaActual }} {{ paginaActual + 1 <= totalPaginas ? paginaActual + 1 : '' }} ...</span>
+          <button
+            class="page-button"
+            (click)="irSiguiente()"
+            [disabled]="paginaActual === totalPaginas"
+            [style.opacity]="paginaActual === totalPaginas ? 0.5 : 1"
+          >›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACERCA -->
+    <section id="acerca" class="section">
+      <div class="acerca-wrapper">
+        <div class="acerca-container">
+          <div class="acerca-header">
+            <h2 class="acerca-title">Acerca del Runa Shimi</h2>
+            <div class="icon-circle">🌱</div>
+          </div>
+
+          <div class="acerca-grid">
+            <div class="acerca-card" *ngFor="let card of cardsInfo">
+              <div class="blob-container">
+                <svg viewBox="0 0 100 45" preserveAspectRatio="none" class="blob-svg">
+                  <path [attr.d]="card.svgPath" [attr.fill]="card.color"/>
+                  <circle *ngFor="let c of card.svgCircles" [attr.cx]="c.cx" [attr.cy]="c.cy" [attr.r]="c.r" [attr.fill]="card.color"/>
+                </svg>
+                <div class="icon-badge">{{ card.icon }}</div>
+              </div>
+              <h3 class="card-title" [style.color]="card.color">{{ card.title }}</h3>
+              <p class="card-text">{{ card.text }}</p>
+            </div>
+          </div>
+
+          <div class="creators-section">
+            <h3 class="creators-title">👩🏽‍💻 Sobre los Creadores 👨🏽‍💻</h3>
+            <p class="creators-text">
+              Somos Juan Miguel Cedeño y Lilibeth Andrea Anacona, estudiantes de la <strong>Fundación Universitaria de Popayán (FUP)</strong>. Desarrollamos esta aplicación como un proyecto académico dedicado a la preservación y revitalización del idioma Runa Shimi.
+            </p>
+          </div>
+        </div>
+
+        <div class="green-footer">
+          <p class="disclaimer">
+            ✨ Este traductor es una herramienta educativa. Las traducciones pueden variar según la región y dialecto. ✨
+          </p>
+          <div class="footer-line">
+            <span class="footer-text">Preservando las lenguas ancestrales ⛰️</span>
+            <span class="footer-text">Hecho con amor para la comunidad 🌍</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

@@ -17,9 +17,11 @@ import {
     GestionarCompetenciasAdminComponent,
     GestionarUsuariosAdminComponent,
     GestionarColegioAdminComponent,
-    BusquedaVisitanteComponent,
-    DudasComponent,
-    MetricasComponent
+     BusquedaVisitanteComponent,
+     DudasComponent,
+     MetricasComponent,
+     TraductorComponent,
+     TraductorAdminComponent
 } from './components/index.paginas';
 
 const app_routes: Routes = [
@@ -41,6 +43,8 @@ const app_routes: Routes = [
     { path: 'busquedaVisitante', component: BusquedaVisitanteComponent },
     { path: 'dudas', component: DudasComponent, canActivate: [DocenteGuard] },
     { path: 'metricas', component: MetricasComponent, canActivate: [DocenteGuard] },
+    { path: 'traductor', component: TraductorComponent, canActivate: [DocenteGuard] },
+    { path: 'traductor-admin', component: TraductorAdminComponent, canActivate: [AdminGuard] },
     { path: '', pathMatch: 'full', redirectTo: 'login' },
     { path: '**', redirectTo: 'login' }
 ];

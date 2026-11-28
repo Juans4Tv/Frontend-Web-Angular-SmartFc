@@ -1,0 +1,22 @@
+.service-status {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.ip-status {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ip-status.ok {
+  color: #78C000;
+}
+
+.ip-status.error {
+  color: #e74c3c;
+}
+
+.ip-status.testing {
+  color: #bdc3c7;
+}

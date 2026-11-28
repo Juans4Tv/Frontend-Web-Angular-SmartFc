@@ -5,7 +5,7 @@ import { tap } from 'rxjs/operators';
 import { Observable, BehaviorSubject } from 'rxjs';
 import { contenidoREAI } from '../models/contenidoREA';
 import { ActividadI } from '../models/actividad';
-import { getApiUrl } from './api-config';
+import { getApiUrl, getServerIP } from './api-config';
 
 
 @Injectable()
@@ -26,8 +26,7 @@ export class ContentREAService {
   //====================================================================================  IPSERVER
 
   loadIPServer(): string {
-    var IPServer = this.localStorageService.getItem("IPSERVER");
-    return IPServer; 
+    return getServerIP();
   }
 
 

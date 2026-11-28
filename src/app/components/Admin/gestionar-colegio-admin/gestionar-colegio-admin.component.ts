@@ -10,6 +10,7 @@ import { MateriaVisualizarI } from '../../../models/materiaVisualizar';
 import { DocenteI } from '../../../models/docente';
 import { MateriaActivaI } from '../../../models/materiaActiva';
 import { MateriaActivaVisualizarI } from '../../../models/materiaActivaVisualizar';
+import { getServerIP } from '../../../services/api-config';
 
 
 @Component({
@@ -254,7 +255,7 @@ export class GestionarColegioAdminComponent implements OnInit {
       this.newID = parseInt(idGlobal);
 
       // Imagen
-      const serverURL = `http://${localStorage.getItem("IPSERVER")}:3000`;
+      const serverURL = `http://${getServerIP()}:3000`;
       if(form.value.id_areaMateria == 0 || form.value.id_areaMateria > 4){
         this.urlTemp = `${serverURL}/public/repositorio/materiaPorDefecto.jpg`
       }

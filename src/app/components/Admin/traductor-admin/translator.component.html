@@ -1,0 +1,226 @@
+<div class="content">
+
+  <button class="btn-smartfc" routerLink="/inicioAdmin"> Volver a Smart FC</button>
+
+  <h1>Gestión del Diccionario</h1>
+
+  <!-- Importar Excel -->
+  <div class="card">
+
+    <h3>Importar Diccionario (Excel)</h3>
+
+    <p>
+      El Excel debe contener las columnas:
+      <strong>Español</strong>, <strong>Runa Shimi</strong> y <strong>Tipo de palabra</strong>.
+      El sistema detecta automáticamente las palabras <em>nuevas</em>, <em>actualizadas</em> y <em>duplicadas</em>.
+    </p>
+
+    <div class="upload-area">
+
+      <input
+        type="file"
+        (change)="onFileSelected($event)"
+        accept=".xlsx,.xls"
+        hidden
+        #fileInput>
+
+      <button
+        class="upload-btn"
+        (click)="fileInput.click()">
+        Seleccionar Excel
+      </button>
+
+      &nbsp;
+
+      <button
+        class="upload-btn template-btn"
+        (click)="descargarPlantilla()">
+        Descargar Plantilla
+      </button>
+
+      <p *ngIf="selectedFile && !hayPendientes" class="file-ok">
+        Archivo seleccionado: {{ selectedFile }}
+      </p>
+
+      <!-- Previsualización y confirmación previa a la importación -->
+      <div class="preview" *ngIf="hayPendientes">
+
+        <h4>Confirmar importación</h4>
+
+        <p class="preview-info">
+          Se importarán <strong>{{ pendientes.length }}</strong> fila(s).
+          Revisa una muestra antes de continuar:
+        </p>
+
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>Español</th>
+              <th>Runa Shimi</th>
+              <th>Tipo de palabra</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let p of pendientes | slice:0:5">
+              <tr>
+                <td>{{ p.source }}</td>
+                <td>{{ p.target }}</td>
+                <td>{{ p.type }}</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+
+        <p *ngIf="pendientes.length > 5" class="preview-more">
+          ... y {{ pendientes.length - 5 }} fila(s) más.
+        </p>
+
+        <div class="preview-actions">
+          <button class="upload-btn confirm-btn" (click)="confirmarImportacion()">
+            Confirmar importación
+          </button>
+          <button class="upload-btn cancel-btn" (click)="cancelarImportacion()">
+            Cancelar
+          </button>
+        </div>
+
+        <p *ngIf="cargando" class="cargando">
+          Importando...
+        </p>
+
+      </div>
+
+      <p *ngIf="mensaje" class="ok">
+        {{ mensaje }}
+      </p>
+
+      <p *ngIf="error" class="error">
+        {{ error }}
+      </p>
+
+      <!-- Resumen de importación -->
+      <div class="resumen" *ngIf="resumen">
+
+        <h4>Resultado de la importación</h4>
+
+        <div class="resumen-grid">
+
+          <div class="resumen-item nueva">
+            <span class="num">{{ resumen.total_insertadas }}</span>
+            <span class="lbl">Nuevas agregadas</span>
+          </div>
+
+          <div class="resumen-item actualizada">
+            <span class="num">{{ resumen.total_actualizadas }}</span>
+            <span class="lbl">Actualizadas</span>
+          </div>
+
+          <div class="resumen-item duplicada">
+            <span class="num">{{ resumen.total_duplicadas }}</span>
+            <span class="lbl">Duplicadas omitidas</span>
+          </div>
+
+          <div class="resumen-item total">
+            <span class="num">{{ resumen.total_procesadas }}</span>
+            <span class="lbl">Filas procesadas</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+  <div class="card">
+
+    <div class="header-tabla">
+
+      <h3>
+        Palabras ( {{ palabrasFiltradas().length }} )
+      </h3>
+
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar palabra..."
+        [ngModel]="searchText"
+        (ngModelChange)="onBuscar($event)">
+
+    </div>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Español</th>
+          <th>Runa Shimi</th>
+          <th>Tipo de palabra</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let palabra of listaPaginada()">
+
+          <td>{{ palabra.source }}</td>
+
+          <td>
+            <strong>{{ palabra.target }}</strong>
+          </td>
+
+          <td>{{ palabra.type }}</td>
+
+          <td>
+            <button class="delete-btn" (click)="eliminar(palabra._id)">
+              Eliminar
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <!-- Paginación del diccionario (secciones de 10) -->
+    <div class="paginacion" *ngIf="palabrasFiltradas().length > 0">
+
+      <span class="paginacion-info">
+        Mostrando {{ inicioLimpio() }}–{{ finLimpio() }} de {{ palabrasFiltradas().length }} palabras · Sección {{ paginaActual }} de {{ totalSecciones() }}
+      </span>
+
+      <div class="paginacion-controles">
+
+        <button
+          class="page-btn"
+          (click)="irASeccion(paginaActual - 1)"
+          [disabled]="paginaActual <= 1">
+          ‹ Anterior
+        </button>
+
+        <button
+          *ngFor="let s of secciones()"
+          class="page-btn"
+          [class.active]="s === paginaActual"
+          (click)="irASeccion(s)">
+          {{ s }}
+        </button>
+
+        <button
+          class="page-btn"
+          (click)="irASeccion(paginaActual + 1)"
+          [disabled]="paginaActual &gt;= totalSecciones()">
+          Siguiente ›
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

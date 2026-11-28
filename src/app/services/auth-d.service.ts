@@ -9,7 +9,7 @@ import { ColegioI } from '../models/colegio';
 import { DudaI } from '../models/duda';
 import { EstuadianteI } from '../models/estudiante';
 import { Router } from '@angular/router';
-import { getApiUrl } from './api-config';
+import { getApiUrl, getServerIP } from './api-config';
 
 
 @Injectable()
@@ -49,8 +49,7 @@ export class AuthDService {
   //====================================================================================  IPSERVER
 
   loadIPServer(): string {
-    var IPServer = this.localStorageService.getItem("IPSERVER");
-    return IPServer; 
+    return getServerIP();
   }
 
 
@@ -245,12 +244,17 @@ export class AuthDService {
 
   //Servicio para obtener todos los Eventos
   loadAllEvento(){
-    return this.httpClient.get(`${getApiUrl()}/loadAllEventoForAngular`);
+    return this.httpClient.get(`${getApiUrl()}/loadAllEvento`);
   }
 
   //Ingresar respuesta y estado de la Duda en MongoDB 
   loadEvento(info:any){
     return this.httpClient.post(`${getApiUrl()}/loadEvento`, info);
+  }
+
+  //Reiniciar el progreso de un estudiante en una actividad (oculta los eventos previos)
+  reiniciarEvento(info:any){
+    return this.httpClient.post(`${getApiUrl()}/reiniciarEvento`, info);
   }
 
 

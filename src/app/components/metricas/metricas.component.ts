@@ -43,9 +43,9 @@ export class MetricasComponent implements OnInit {
     { data: [0, 0] },
 
   ];
-  public actionChartLabels: Label[] = ['Vieron Contenido', 'Hicieron el quiz', 'Hicieron el Taller', 'Hicieron la Evaluación'];
-  public notasChartLabels: Label[] = ['Promedio Quiz', 'Promedio Taller', 'Promedio Evaluacion'];
-  public notasEstudiantesChartLabels: Label[] = ['Nota Quiz', 'Nota Evaluacion', 'Nota Final'];
+  public actionChartLabels: Label[] = ['Vieron Contenido', 'Hicieron el quiz', 'Revisaron el Taller', 'Hicieron la Evaluación'];
+  public notasChartLabels: Label[] = ['Promedio Quiz', 'Promedio Evaluación', 'Promedio Final'];
+  public notasEstudiantesChartLabels: Label[] = ['Nota Quiz', 'Nota Evaluación', 'Nota Final'];
   public progresoActividadChartLabels: Label[] = ['Progreso Actividad', ''];
 
   public actionChartOptions: ChartOptions = {
@@ -168,6 +168,127 @@ export class MetricasComponent implements OnInit {
   comments: Comment[];
   constructor(private AuthDService: AuthDService, private ActividadService: ActividadService, private router: Router) { }
 
+  hasAnswers(answers: any): boolean {
+    if (answers == null) return false;
+    if (Array.isArray(answers)) return answers.length > 0;
+    if (typeof answers === 'object') return Object.keys(answers).length > 0;
+    return false;
+  }
+
+  extractAnswerValue(item: any): string {
+    if (item == null) return '';
+    if (typeof item === 'string') {
+      const t = item.trim();
+      if (/^[A-D]$/i.test(t)) return t.toUpperCase();
+      try {
+        const obj = JSON.parse(t);
+        if (obj && typeof obj === 'object') {
+          const vals = Object.values(obj);
+          if (vals.length === 1) return this.extractAnswerValue(vals[0]);
+        }
+      } catch (e) { }
+      return t.toUpperCase();
+    }
+    if (typeof item === 'object') {
+      const vals = Object.values(item);
+      if (vals.length === 1) return this.extractAnswerValue(vals[0]);
+      return String(item).toUpperCase();
+    }
+    return String(item).toUpperCase();
+  }
+
+  normalizeAnswers(answers: any): string[] {
+    const out: string[] = [];
+    const push = (v: any) => {
+      const s = this.extractAnswerValue(v);
+      if (s) out.push(s);
+    };
+    if (answers == null) return out;
+
+    if (typeof answers === 'string') {
+      const t = answers.trim();
+      if (t.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(t);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            Object.values(parsed).forEach(v => push(v));
+            return out;
+          }
+        } catch (e) { }
+      }
+      if (t.startsWith('"')) {
+        try { push(JSON.parse(t)); return out; } catch (e) { }
+      }
+      push(t);
+      return out;
+    }
+
+    if (typeof answers === 'object' && !Array.isArray(answers)) {
+      Object.values(answers).forEach(v => push(v));
+      return out;
+    }
+
+    if (Array.isArray(answers)) {
+      for (const item of answers) {
+        if (item == null) continue;
+        if (typeof item === 'string') {
+          const t = item.trim();
+          if (t.startsWith('{')) {
+            try {
+              const parsed = JSON.parse(t);
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                Object.values(parsed).forEach(v => push(v));
+                continue;
+              }
+            } catch (e) { }
+          }
+          if (t.startsWith('"')) {
+            try { push(JSON.parse(t)); continue; } catch (e) { }
+          }
+          push(t);
+        } else if (typeof item === 'object') {
+          Object.values(item).forEach(v => push(v));
+        } else {
+          push(item);
+        }
+      }
+    }
+    return out;
+  }
+
+  normalizeLetter(value: any): string {
+    if (value == null) return '';
+    return String(value).trim().toUpperCase();
+  }
+
+  correctToLetter(value: any, options: string[]): string {
+    const s = String(value).trim();
+    if (/^[A-D]$/i.test(s)) return s.toUpperCase();
+    if (/^\d+$/.test(s)) {
+      const idx = Number(s) - 1;
+      return idx >= 0 && idx < 4 ? 'ABCD'[idx] : s;
+    }
+    const idx = (options || []).findIndex(o => String(o).trim().toUpperCase() === s.toUpperCase());
+    return idx >= 0 && idx < 4 ? 'ABCD'[idx] : s.toUpperCase();
+  }
+
+  matchesAnswer(studentAnswer: any, correctValue: any, options: string[]): boolean {
+    const a = this.correctToLetter(studentAnswer, options);
+    const c = this.correctToLetter(correctValue, options);
+    if (a && c && a === c) return true;
+    return String(studentAnswer) === String(correctValue);
+  }
+
+  quizzCountOf(act: any): number {
+    let n = 0;
+    while (act && act['Q' + (n + 1)] != null && act['Q' + (n + 1)] !== '') n++;
+    return n;
+  }
+
+  examCountOf(act: any): number {
+    return (act && Array.isArray(act.questions)) ? act.questions.length : 0;
+  }
+
   ngOnInit() {
     window.scrollTo(0, 0);
     this.comprobacionLogin();
@@ -197,7 +318,7 @@ export class MetricasComponent implements OnInit {
     this.options = [
       { valor: 1, opcion: "SI vieron el Contenido" }, { valor: 5, opcion: "NO vieron el Contenido" },
       { valor: 2, opcion: "SI hicieron el Quiz" }, { valor: 6, opcion: "NO hicieron el Quiz" },
-      { valor: 3, opcion: "SI hicieron el Taller" }, { valor: 7, opcion: "NO hicieron el Taller" },
+      { valor: 3, opcion: "SI revisaron el Taller" }, { valor: 7, opcion: "NO revisaron el Taller" },
       { valor: 4, opcion: "SI hicieron la Evaluacion" }, { valor: 8, opcion: "NO hicieron la Evaluacion" }
     ];
     this.metricaVisualizarToSave = new MetricaVisualizarI;
@@ -212,7 +333,7 @@ export class MetricasComponent implements OnInit {
       , { titulo: this.metricaVisualizarToSave.contenido, descripcion: "¿Vio el Contenido?", color: this.metricaVisualizarToSave.contenido.toUpperCase() === "SI" ? 'bg-success' : 'bg-warning' }
       , { titulo: this.metricaVisualizarToSave.count_contenido.toString(), descripcion: "# Visualizaciones", color: this.metricaVisualizarToSave.count_contenido === 0 ? 'bg-warning' : 'bg-success' }
       , { titulo: this.metricaVisualizarToSave.quiz, descripcion: "¿Hizo el Quiz?", color: this.metricaVisualizarToSave.quiz.toUpperCase() === "SI" ? 'bg-success' : 'bg-warning' }
-      , { titulo: this.metricaVisualizarToSave.taller, descripcion: " ¿Hizo el Taller?", color: this.metricaVisualizarToSave.taller.toUpperCase() === "SI" ? 'bg-success' : 'bg-warning' }
+      , { titulo: this.metricaVisualizarToSave.taller, descripcion: "¿Revisó el Taller?", color: this.metricaVisualizarToSave.taller.toUpperCase() === "SI" ? 'bg-success' : 'bg-warning' }
       , { titulo: this.metricaVisualizarToSave.evaluacion, descripcion: "¿Hizo la Evaluación?", color: this.metricaVisualizarToSave.evaluacion.toUpperCase() === "SI" ? 'bg-success' : 'bg-warning' }
     ]
     //dataset notas estudiantes individual
@@ -325,104 +446,103 @@ export class MetricasComponent implements OnInit {
 
     this.AuthDService.loadAllEstudiantes().subscribe(res => {
       this.estudiantes = res as EstuadianteI[];
+      const idsEstudiantes = new Set(this.estudiantes.map(s => s.id_estudiante));
 
       this.AuthDService.loadAllEvento().subscribe(res => {
         this.eventos = res as EventoI[];
 
         if (this.eventos.length) {
+          const qCount = this.quizzCountOf(this.actividadToSave);
+          const examCount = this.examCountOf(this.actividadToSave);
+          const estudiantesEventos = new Map<number, any>();
           for (let n = 0; n < this.eventos.length; n++) {
-
-            if (this.eventos[n].oculto != 1) {
-              if (this.eventos[n].id_actividad == this.actividadToSave.id_actividad) {
-                this.divisorCont = this.divisorCont + 1;
-
-                var check_evaluacionTemp = 0;
-
-                //Consultar si el estudiante hizo la evaluacion
-                //if (this.eventos[n].answers && 0 < this.eventos[n].answers) {
-                if (this.eventos[n].answers && Object.keys(this.eventos[n].answers).length > 0) {
-                  check_evaluacionTemp = 1;
-                }
-                else {
-                  check_evaluacionTemp = 0;
-                }
-
-                //contadores
-                this.contInicio = this.contInicio + this.eventos[n].check_inicio;
-                this.contContenido = this.contContenido + this.eventos[n].check_video;
-                this.contQuiz = this.contQuiz + this.eventos[n].check_answer;
-                this.contTaller = this.contTaller + this.eventos[n].check_download;
-                if (this.eventos[n].answers && Object.keys(this.eventos[n].answers).length > 0) {
-                  //if (this.eventos[n].answers && 0 < this.eventos[n].answers) {
-                  this.contEvaluacion = this.contEvaluacion + 1;
-                }
-
-                this.notaA1 = 0; this.notaA2 = 0; this.notaA3 = 0; this.notaEA1 = 0;
-
-                //Evaluar respuestas del evento
-                if (this.eventos[n].check_a1 == this.actividadToSave.CA1) {
-                  this.notaA1 = 5;
-                }
-                if (this.eventos[n].check_a2 == this.actividadToSave.CA2) {
-                  this.notaA2 = 5;
-                }
-                if (this.eventos[n].check_a3 == this.actividadToSave.CA3) {
-                  this.notaA3 = 5;
-                }
-
-                if (this.eventos[n].answers) {
-                  const keys = Object.keys(this.eventos[n].answers);
-                  keys.forEach((key) => {
-                    try {
-                      const value = this.eventos[n].answers[key];
-                      const objeto = JSON.parse(value);
-                      const array = Object.entries(objeto).map(([key, value]) => ({ clave: key, valor: value }));
-                      for (let i = 0; i < array.length; i++) {
-                        if (array[i].valor === this.actividadToSave.questions[i].correct) {
-                          this.notaEA1 = this.notaEA1 + 5;
-                        }
-                        else {
-                          this.notaEA1 = this.notaEA1 + 0;
-                        }
-                      }
-                    } catch (error) {
-                      console.error('Error al procesar respuesta de evaluacion:', error);
-                    }
-                  });
-                }
-
-                /* if (this.eventos[n].check_Ea1 == this.actividadToSave.ECA1) {
-                   this.notaEA1 = 5;
-                 }
-                 if (this.eventos[n].check_Ea2 == this.actividadToSave.ECA2) {
-                   this.notaEA2 = 5;
-                 }
-                 if (this.eventos[n].check_Ea3 == this.actividadToSave.ECA3) {
-                   this.notaEA3 = 5;
-                 }*/
-
-                var nota_quizTemp = parseFloat(((this.notaA1 + this.notaA2 + this.notaA3) / 3).toFixed(2));
-                var cantPreguntas = this.actividadToSave.questions.length;
-                var nota_evaluacionTemp = parseFloat(((this.notaEA1) / cantPreguntas).toFixed(2));
-                var nota_finalTemp = parseFloat(((nota_quizTemp + nota_evaluacionTemp) / 2).toFixed(2));
-                this.contNotaQuiz = this.contNotaQuiz + nota_quizTemp;
-                this.contNotaEvaluacion = this.contNotaEvaluacion + nota_evaluacionTemp;
-                this.contNotaFinal = this.contNotaFinal + nota_finalTemp;
-
-                //pasar datos del evento a metricas
-                this.metricas.push({
-                  id_metrica: this.eventos[n].id_evento, id_evento: this.eventos[n].id_evento,
-                  id_actividad: this.actividadToSave.id_actividad, id_estudiante: this.eventos[n].id_estudiante,
-                  check_inicio: this.eventos[n].check_inicio, check_contenido: this.eventos[n].check_video, count_contenido: this.eventos[n].count_video,
-                  check_quiz: this.eventos[n].check_answer, check_evaluacion: check_evaluacionTemp, check_taller: this.eventos[n].check_download,
-                  nota_quiz: nota_quizTemp, nota_evaluacion: nota_evaluacionTemp, nota_final: nota_finalTemp
-                });
+            const ev = this.eventos[n];
+            if (ev.oculto == 1) continue;
+            if (ev.id_actividad != this.actividadToSave.id_actividad) continue;
+            const key = ev.id_estudiante;
+            if (key == null) continue;
+            if (!idsEstudiantes.has(key)) continue;
+            if (!estudiantesEventos.has(key)) {
+              estudiantesEventos.set(key, {
+                inicio: 0, video: 0, answer: 0, download: 0, fin: 0,
+                count_video: 0,
+                check_a1: '', check_a2: '', check_a3: '',
+                answers: null,
+                lens: new Set<number>()
+              });
+            }
+            const entry = estudiantesEventos.get(key);
+            const flag = (v) => (v === 1 || v === '1' || v === true) ? 1 : 0;
+            entry.inicio = Math.max(entry.inicio, flag(ev.check_inicio));
+            entry.video = Math.max(entry.video, flag(ev.check_video));
+            entry.answer = Math.max(entry.answer, flag(ev.check_answer));
+            entry.download = Math.max(entry.download, flag(ev.check_download));
+            entry.fin = Math.max(entry.fin, flag(ev.check_fin));
+            entry.count_video = Math.max(entry.count_video, Number(ev.count_video) || 0);
+            if (flag(ev.check_answer) === 1) {
+              entry.check_a1 = ev.check_a1 || '';
+              entry.check_a2 = ev.check_a2 || '';
+              entry.check_a3 = ev.check_a3 || '';
+            }
+            const lenAnswers = this.normalizeAnswers(ev.answers).length;
+            if (lenAnswers > 0) {
+              entry.lens.add(lenAnswers);
+              if (!entry.answers || lenAnswers >= this.normalizeAnswers(entry.answers).length) {
+                entry.answers = ev.answers;
               }
             }
           }
 
-          if (this.divisorCont == 0) {
-            this.divisorCont = 1;
+          this.divisorCont = estudiantesEventos.size || 1;
+
+          const entries = Array.from(estudiantesEventos.entries());
+          for (let idx = 0; idx < entries.length; idx++) {
+            const estudianteId = entries[idx][0];
+            const entry = entries[idx][1];
+
+            var check_quizTemp = (entry.answer === 1 || entry.lens.has(qCount)) ? 1 : 0;
+            var check_evaluacionTemp = (entry.fin === 1 || entry.lens.has(examCount)) ? 1 : 0;
+
+            this.contInicio = this.contInicio + entry.inicio;
+            this.contContenido = this.contContenido + entry.video;
+            this.contQuiz = this.contQuiz + check_quizTemp;
+            this.contTaller = this.contTaller + entry.download;
+            if (check_evaluacionTemp === 1) {
+              this.contEvaluacion = this.contEvaluacion + 1;
+            }
+
+            this.notaA1 = 0; this.notaA2 = 0; this.notaA3 = 0; this.notaEA1 = 0;
+
+            const quizOptions = [this.actividadToSave.A11, this.actividadToSave.A12, this.actividadToSave.A13, this.actividadToSave.A14];
+            if (this.matchesAnswer(entry.check_a1, this.actividadToSave.CA1, quizOptions)) this.notaA1 = 5;
+            if (this.matchesAnswer(entry.check_a2, this.actividadToSave.CA2, quizOptions)) this.notaA2 = 5;
+            if (this.matchesAnswer(entry.check_a3, this.actividadToSave.CA3, quizOptions)) this.notaA3 = 5;
+
+            if (this.hasAnswers(entry.answers)) {
+              const examAnswers = this.normalizeAnswers(entry.answers);
+              const questions = this.actividadToSave.questions || [];
+              for (let i = 0; i < Math.min(examAnswers.length, questions.length); i++) {
+                if (this.normalizeLetter(examAnswers[i]) === this.normalizeLetter(questions[i] && questions[i].correct)) {
+                  this.notaEA1 = this.notaEA1 + 5;
+                }
+              }
+            }
+
+            var nota_quizTemp = parseFloat(((this.notaA1 + this.notaA2 + this.notaA3) / 3).toFixed(2));
+            var cantPreguntas = (this.actividadToSave.questions && this.actividadToSave.questions.length) || 1;
+            var nota_evaluacionTemp = parseFloat(((this.notaEA1) / cantPreguntas).toFixed(2));
+            var nota_finalTemp = parseFloat(((nota_quizTemp + nota_evaluacionTemp) / 2).toFixed(2));
+            this.contNotaQuiz = this.contNotaQuiz + nota_quizTemp;
+            this.contNotaEvaluacion = this.contNotaEvaluacion + nota_evaluacionTemp;
+            this.contNotaFinal = this.contNotaFinal + nota_finalTemp;
+
+            this.metricas.push({
+              id_metrica: estudianteId, id_evento: estudianteId,
+              id_actividad: this.actividadToSave.id_actividad, id_estudiante: estudianteId,
+              check_inicio: entry.inicio, check_contenido: entry.video, count_contenido: entry.count_video,
+              check_quiz: check_quizTemp, check_evaluacion: check_evaluacionTemp, check_taller: entry.download,
+              nota_quiz: nota_quizTemp, nota_evaluacion: nota_evaluacionTemp, nota_final: nota_finalTemp
+            });
           }
 
           //Ingresar datos de los contadores a la Metricas de la Actividade
@@ -438,6 +558,22 @@ export class MetricasComponent implements OnInit {
             { data: [this.contContenido, this.contQuiz, this.contTaller, this.contEvaluacion], label: "" },
 
           ];
+          const maxBar = Math.max(this.contContenido, this.contQuiz, this.contTaller, this.contEvaluacion);
+          let maxY = 5;
+          while (maxY <= maxBar) {
+            maxY += 2;
+          }
+          this.actionChartOptions = Object.assign({}, this.actionChartOptions, {
+            scales: {
+              yAxes: [{
+                ticks: {
+                  beginAtZero: true,
+                  max: maxY,
+                  precision: 0
+                }
+              }]
+            }
+          });
           this.notasChartData = [
             { data: [this.metricasActividad.nota_quiz, this.metricasActividad.nota_evaluacion, this.metricasActividad.nota_final], label: "", barPercentage: 0.65 },
 
@@ -494,22 +630,38 @@ export class MetricasComponent implements OnInit {
   }
 
   reiniciarActividad() {
-    this.AuthDService.loadAllEvento().subscribe(res => {
-      this.eventos = res as EventoI[];
-      if (this.eventos.length) {
-        for (let w = 0; w < this.eventos.length; w++) {
-          if (this.eventos[w].id_actividad == this.actividadToSave.id_actividad) {
-            const infoEvento = {
-              id_evento: this.eventos[w].id_evento,
-              oculto: 1
-            }
-            this.AuthDService.uploadEstadoEvento(infoEvento).subscribe(res => {
-              //console.log('respuesta',res);
-            });
-          }
-        }
-        //this.resetPage();
+    const id_docente = this.AuthDService.getIdDocente();
+    const actividad = this.actividadToSave;
+    if (!actividad || !actividad.id_actividad) {
+      alert('No hay actividad seleccionada para reiniciar.');
+      return;
+    }
+    if (!id_docente) {
+      alert('Debe iniciar sesión para reiniciar una actividad.');
+      return;
+    }
+    const id_estudiantes: number[] = Array.from(
+      new Set(
+        this.eventos
+          .filter(ev => ev.oculto != 1 && ev.id_actividad == actividad.id_actividad && ev.id_estudiante != null)
+          .map(ev => ev.id_estudiante)
+      )
+    );
+    this.AuthDService.reiniciarEvento({
+      id_docente,
+      id_actividad: actividad.id_actividad,
+      id_estudiantes
+    }).subscribe((res: any) => {
+      const ok = res && (res.ok === true || res.message === 'ok' || res.actualizados !== undefined);
+      if (ok) {
+        alert('Actividad reiniciada. Los estudiantes deberán realizarla nuevamente.');
+        this.resetPage();
+      } else {
+        alert('No se pudo reiniciar la actividad. Intente de nuevo.');
       }
+    }, error => {
+      console.error('Error al reiniciar actividad:', error);
+      alert('Error al reiniciar la actividad. Verifique que el servidor tenga la ruta /reiniciarEvento.');
     });
   }
 

@@ -1,0 +1,8 @@
+{
+  "/traductor": {
+    "target": "http://45.231.184.246:3000",
+    "changeOrigin": true,
+    "secure": false,
+    "logLevel": "debug"
+  }
+}

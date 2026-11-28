@@ -3,6 +3,7 @@ import { Router } from "@angular/router";
 import { AuthDService } from "../../services/auth-d.service";
 import { AuthAdminService } from '../../services/auth-admin.service';
 import { NgForm } from '@angular/forms';
+import { getApiUrl } from '../../services/api-config';
 
 @Component({
   selector: 'app-login',
@@ -14,23 +15,18 @@ export class LoginComponent implements OnInit {
   error1:boolean;
   error2:boolean;
   error3:boolean;
-  correctoIP:boolean;
-  errorIP:boolean;
-  temp:string;
   temp2:any;
-  IPServer:string;
+  estadoServidor:string;
+  mensajeServidor:string;
 
   constructor(private AuthAdminService: AuthAdminService, private AuthDService: AuthDService, private router: Router) { }
 
   ngOnInit() {
     this.error1 = false;
     this.error2 = false;
-    this.correctoIP = false;
-    this.errorIP = false;
+    this.error3 = false;
 
-    this.IPServer = this.AuthAdminService.loadIPServer();
-    this.temp = this.AuthAdminService.loadIPServer();
-    this.comprobarConeccion();
+    this.verificarServidor();
   }
 
   onLoginDocente(form):void{
@@ -100,25 +96,26 @@ export class LoginComponent implements OnInit {
     this.router.navigate(['/busquedaVisitante']);
   }
 
-  actualizarIPServer(form: NgForm){
-    this.AuthAdminService.saveIPServer(form.value.IPServer);
-    this.temp = this.AuthAdminService.loadIPServer();
-    //console.log('localStorage test',this.temp);
-    this.comprobarConeccion();
-    this.resetForm(form);
-  }
-
-  comprobarConeccion(){
-    this.correctoIP = false;
-    this.errorIP = true;
-    const Info = {
-      id_colegio: 0
-    }
-    this.AuthAdminService.pruebaIP().subscribe(res => {
-      //console.log('Verificacion Conexion', res);
-      this.correctoIP = true;
-      this.errorIP = false;
-    });
+  verificarServidor(){
+    this.estadoServidor = 'checking';
+    this.mensajeServidor = 'Verificando el servicio...';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    fetch(`${getApiUrl()}/prueba`, { signal: controller.signal })
+      .then(response => {
+        if (response.ok) {
+          this.estadoServidor = 'ok';
+          this.mensajeServidor = 'El servicio Smart-FC está funcionando';
+        } else {
+          this.estadoServidor = 'error';
+          this.mensajeServidor = 'El servicio no está disponible, intenta más tarde';
+        }
+      })
+      .catch(() => {
+        this.estadoServidor = 'error';
+        this.mensajeServidor = 'El servicio no está disponible, intenta más tarde';
+      })
+      .finally(() => clearTimeout(timeout));
   }
 
   downloadApp(){

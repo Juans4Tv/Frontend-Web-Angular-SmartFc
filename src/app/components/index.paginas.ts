@@ -17,3 +17,5 @@ export { BusquedaVisitanteComponent } from './Visitante/busqueda-visitante/busqu
 export { DudasComponent } from './dudas/dudas.component';
 export { MetricasComponent } from './metricas/metricas.component';
 export { CalificacionComponent } from './calificacion/calificacion.component';
+export { TraductorComponent } from './traductor-runa/translator.component';
+export { TraductorAdminComponent } from './Admin/traductor-admin/translator.component';
